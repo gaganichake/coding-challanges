@@ -2,6 +2,9 @@ package com.codingchallanges.prefixsum;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  *
  * arrayMaxConsecutiveSum2
@@ -18,30 +21,28 @@ import java.util.Arrays;
  * The contiguous subarray that gives the maximum possible sum is [2, 5], with a sum of 7
  */
 public class ArrayMaxConsecutiveSum2 {
+	private static final System.Logger LOGGER = System.getLogger(ArrayMaxConsecutiveSum2.class.getName());
 
-	// O(N)
-	static int arrayMaxConsecutiveSum2V2(int[] inputArray) {
+	// O(N) time, O(1) space - Kadane's algorithm
+	static int arrayMaxConsecutiveSum2v2(int[] inputArray) {
+		LOGGER.log(DEBUG, () -> "inputArray: " + Arrays.toString(inputArray));
 
-		int[] prefixSum = new int[inputArray.length + 1];
-		int maxConsecutiveSum = 0;
-		int nextSum = 0;
+		int currentSum = inputArray[0];
+		int maxSum = inputArray[0];
 
-		for (int i = 0; i < inputArray.length; i++) {
-
-			nextSum = prefixSum[i] + inputArray[i];
-
-			if(nextSum > prefixSum[i]){
-				prefixSum[i + 1] = nextSum;
-			}
-			maxConsecutiveSum = Math.max(maxConsecutiveSum, prefixSum[i + 1]);
+		for (int i = 1; i < inputArray.length; i++) {
+			// Either extend the current subarray or start a new one at i
+			currentSum = Math.max(inputArray[i], currentSum + inputArray[i]);
+			maxSum = Math.max(maxSum, currentSum);
 		}
-		System.out.println(Arrays.toString(prefixSum));
 
-		return maxConsecutiveSum;
+		return maxSum;
 	}
+
 
 	// O(N x N)
 	static int arrayMaxConsecutiveSum2(int[] inputArray) {
+		LOGGER.log(DEBUG, () -> "inputArray: " + Arrays.toString(inputArray));
 
 		int maxSum = Integer.MIN_VALUE;
 		int sum;
@@ -52,14 +53,15 @@ public class ArrayMaxConsecutiveSum2 {
 			prefixSum[i + 1] = prefixSum[i] + inputArray[i];
 		}
 
-		System.out.println(Arrays.toString(prefixSum));
+		LOGGER.log(DEBUG, () -> "prefixSum: " + Arrays.toString(prefixSum));
+
 		for (int i = 0; i < inputArray.length; i++) {
 
 			for (int j = i; j < inputArray.length; j++) {
 
-//				 sum = sumOfAll(i, j, inputArray);//This causes more execution time.
+//				sum = sumOfAll(i, j, inputArray);//This causes more execution time - O(N x N x N)
 
-				sum = prefixSum[j + 1] - prefixSum[i + 1 - 1];//replace with prefix sum technique
+				sum = prefixSum[j + 1] - prefixSum[i];//replace with prefix sum technique - O(N x N)
 
 				if (sum > maxSum) {
 					maxSum = sum;
@@ -69,7 +71,8 @@ public class ArrayMaxConsecutiveSum2 {
 		return maxSum;
 	}
 
-	private int sumOfAll(int i, int j, int[] inputArray) {
+	@SuppressWarnings("unused")
+	private static int sumOfAll(int i, int j, int[] inputArray) {
 
 		int sum = 0;
 
@@ -81,9 +84,18 @@ public class ArrayMaxConsecutiveSum2 {
 
 	public static void main(String[] args) {
 
-		int[] inputArray = { -2, 2, 5, -11, 6 };
+		LOGGER.log(INFO, "arrayMaxConsecutiveSum2()");
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2(new int[]{-2, 2, 5, -11, 6})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2(new int[]{5,-1,5})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2(new int[]{-3,-1,-2})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2(new int[]{7})));
 
-		System.out.println(arrayMaxConsecutiveSum2V2(inputArray));
+		LOGGER.log(INFO, "arrayMaxConsecutiveSum2_v2()");
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2v2(new int[]{-2, 2, 5, -11, 6})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2v2(new int[]{5,-1,5})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2v2(new int[]{-3,-1,-2})));
+		LOGGER.log(INFO, String.valueOf(arrayMaxConsecutiveSum2v2(new int[]{7})));
+
 	}
 
 }
