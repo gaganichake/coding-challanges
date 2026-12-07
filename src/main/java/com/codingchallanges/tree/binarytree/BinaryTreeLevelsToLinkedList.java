@@ -2,6 +2,9 @@ package com.codingchallanges.tree.binarytree;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
+
 /*
  * CTCI 4.4
  *
@@ -11,6 +14,7 @@ import java.util.*;
  * (All three methods below can also be used to print a tree in level order.)
  */
 public class BinaryTreeLevelsToLinkedList {
+	private static final System.Logger LOGGER = System.getLogger(BinaryTreeLevelsToLinkedList.class.getName());
 
 	// My approach: BFS using Queue
 	public static List<List<TreeNode<Integer>>> convertLevelsToLinkedList(TreeNode<Integer> root){
@@ -160,14 +164,14 @@ public class BinaryTreeLevelsToLinkedList {
 		printLevelOrder.printLevelOrder(t);
 
 		List<List<TreeNode<Integer>>> listOfLinkedList = convertLevelsToLinkedList(t);
-		System.out.println();
 
 		for(List<TreeNode<Integer>> list : listOfLinkedList) {
 
+			StringBuilder output = new StringBuilder();
 			for(TreeNode<Integer> treeNode : list) {
-				System.out.print(treeNode.value + " -> ");
+				output.append(treeNode.value).append(" -> ");
 			}
-			System.out.println();
+			LOGGER.log(INFO, output.toString());
 		}
 
 	}

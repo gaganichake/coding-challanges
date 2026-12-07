@@ -2,10 +2,14 @@ package com.codingchallanges.stack;
 
 import java.util.Stack;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.hackerrank.com/challenges/balanced-brackets/problem
  */
 public class BalancedBrackets {
+	private static final System.Logger LOGGER = System.getLogger(BalancedBrackets.class.getName());
 
 	public static boolean isBalanced(String s) {
 
@@ -23,7 +27,7 @@ public class BalancedBrackets {
 			}
 		}
 
-		System.out.println("stack: " + stack);// Stack will not be empty if the last bracket is unbalanced
+		LOGGER.log(DEBUG, () -> "stack: " + stack);// Stack will not be empty if the last bracket is unbalanced
 
 		return stack.isEmpty();
 	}
@@ -51,13 +55,13 @@ public class BalancedBrackets {
 
 	public static void main(String[] args) {
 
-		System.out.println(isBalanced("]"));
-		System.out.println(isBalanced("["));
-		System.out.println(isBalanced("{{[[(((((((())]]}}"));
-		System.out.println(isBalanced("{[()]}"));
-		System.out.println(isBalanced("{[(])}"));
-		System.out.println(isBalanced("{{[[(())]]}}"));
-		System.out.println(isBalanced("{{[[(())]]}}("));
+		LOGGER.log(INFO, String.valueOf(isBalanced("]")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("[")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("{{[[(((((((())]]}}")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("{[()]}")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("{[(])}")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("{{[[(())]]}}")));
+		LOGGER.log(INFO, String.valueOf(isBalanced("{{[[(())]]}}(")));
 
 	}
 

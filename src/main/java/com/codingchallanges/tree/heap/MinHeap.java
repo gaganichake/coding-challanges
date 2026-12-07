@@ -2,6 +2,8 @@ package com.codingchallanges.tree.heap;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * This is a Min Heap implementation using Array
  * 
@@ -23,6 +25,7 @@ import java.util.Arrays;
  *       14[7]   18[8] 17[9]  30[10]  15[11]  20[12]  30[13]   21[14] 
  */
 public class MinHeap {
+	private static final System.Logger LOGGER = System.getLogger(MinHeap.class.getName());
 
 	int capacity = 10;// Max size
 	int size = 0; // This is current size on the heap.
@@ -171,22 +174,22 @@ public class MinHeap {
 		minHeap.add(20);
 		minHeap.add(17);
 
-		System.out.println(minHeap);
+		LOGGER.log(INFO, String.valueOf(minHeap));
 
 		minHeap.add(8);
 
-		System.out.println(minHeap);
+		LOGGER.log(INFO, String.valueOf(minHeap));
 
 		minHeap.poll();
 
-		System.out.println(minHeap);
+		LOGGER.log(INFO, String.valueOf(minHeap));
 
 		minHeap.add(25);
 
-		System.out.println(minHeap);
+		LOGGER.log(INFO, String.valueOf(minHeap));
 
 		minHeap.poll();
 
-		System.out.println(minHeap);
+		LOGGER.log(INFO, String.valueOf(minHeap));
 	}
 }

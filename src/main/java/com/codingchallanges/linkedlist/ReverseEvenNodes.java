@@ -24,7 +24,10 @@ package com.codingchallanges.linkedlist;
 
 import java.util.Objects;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class ReverseEvenNodes {
+	private static final System.Logger LOGGER = System.getLogger(ReverseEvenNodes.class.getName());
 
 //	public class ListNode {
 //		int data;
@@ -36,44 +39,58 @@ public class ReverseEvenNodes {
 //		}
 //	}
 
+	/*
+	 * Time complexity: O(n) - every node is visited a constant number of times.
+	 * Space complexity: O(1) - the list is re-linked in place.
+	 */
 	public static ListNode<Integer> reverse(ListNode<Integer> head) {
-		// Write your code here
 
 		ListNode<Integer> dummyHead = new ListNode<>(0);
 		dummyHead.next = head;
-		ListNode<Integer> current = head;
-		ListNode<Integer> tailNext;
-		ListNode<Integer> subHead = null;
-		ListNode<Integer> subTail;
+		ListNode<Integer> beforeRun = dummyHead; // last node before the next even run
 
-		while (current != null) {
+		while (beforeRun.next != null) {
 
-			if (current.value % 2 == 0) {
-
-				subTail = current;
-				subTail.next = current;
+			if (!isEven(beforeRun.next)) {
+				beforeRun = beforeRun.next;
+				continue;
 			}
 
-			current = current.next;
+			// Find the first node after this run of even nodes (null if the run reaches the end).
+			ListNode<Integer> runHead = beforeRun.next;
+			ListNode<Integer> afterRun = runHead;
+			while (afterRun != null && isEven(afterRun)) {
+				afterRun = afterRun.next;
+			}
 
+			// Reverse the run and splice it back in; the old run head is now its tail.
+			beforeRun.next = reverseSublist(runHead, afterRun);
+			beforeRun = runHead;
+			LOGGER.log(DEBUG, () -> "After reversing a run: " + formatLinkedList(dummyHead.next));
 		}
 
 		return dummyHead.next;
 	}
 
-	private static void reverseSublist(ListNode<Integer> head, ListNode<Integer> tailNext) {
+	private static boolean isEven(ListNode<Integer> node) {
+		return node.value % 2 == 0;
+	}
 
+	/*
+	 * Reverses the nodes from head up to (not including) stop.
+	 * The reversed tail (the old head) is linked to stop. Returns the new head of the sublist.
+	 */
+	private static ListNode<Integer> reverseSublist(ListNode<Integer> head, ListNode<Integer> stop) {
+
+		ListNode<Integer> previous = stop;
 		ListNode<Integer> current = head;
-		ListNode<Integer> temp;
-		while (!Objects.equals(current.value, tailNext.value)) {
-
-			temp = head;
-			head = current;
-			head.next = temp;
-			current = current.next;
-
+		while (current != stop) {
+			ListNode<Integer> next = current.next;
+			current.next = previous;
+			previous = current;
+			current = next;
 		}
-		printLinkedList(head);
+		return previous;
 	}
 
 	public static void main(String[] args) {
@@ -95,15 +112,15 @@ public class ReverseEvenNodes {
 
 	private static int test_case_number = 1;
 
-	private static void printLinkedList(ListNode<Integer> head) {
-		System.out.print("[");
+	private static String formatLinkedList(ListNode<Integer> head) {
+		StringBuilder output = new StringBuilder("[");
 		while (head != null) {
-			System.out.print(head.value);
+			output.append(head.value);
 			head = head.next;
 			if (head != null)
-				System.out.print(" ");
+				output.append(" ");
 		}
-		System.out.print("]");
+		return output.append("]").toString();
 	}
 
 	private static void check(ListNode<Integer> expectedHead, ListNode<Integer> outputHead) {
@@ -121,13 +138,10 @@ public class ReverseEvenNodes {
 		char rightTick = '\u2713';
 		char wrongTick = '\u2717';
 		if (result) {
-				System.out.println(rightTick + " Test #" + test_case_number);
+				LOGGER.log(DEBUG, () -> String.valueOf(rightTick + " Test #" + test_case_number));
 		} else {
-			System.out.print(wrongTick + " Test #" + test_case_number + ": Expected ");
-			printLinkedList(tempExpectedHead);
-			System.out.print(" Your output: ");
-			printLinkedList(tempOutputHead);
-			System.out.println();
+			LOGGER.log(DEBUG, wrongTick + " Test #" + test_case_number + ": Expected "
+					+ formatLinkedList(tempExpectedHead) + " Your output: " + formatLinkedList(tempOutputHead));
 		}
 		test_case_number++;
 	}

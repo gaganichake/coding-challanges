@@ -2,10 +2,13 @@ package com.codingchallanges.recursion.backtracking;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 /*
  * 
  */
 public class ContiguousSubsets {
+	private static final System.Logger LOGGER = System.getLogger(ContiguousSubsets.class.getName());
 
 	// This is solved using Brute-force technique. Backtracking will add non-ContiguousSubsets
 	static void contiguousSubsets(int[] inputArray) {
@@ -14,7 +17,7 @@ public class ContiguousSubsets {
 
 			for (int j = i+1; j <= inputArray.length; j++) {
 
-				System.out.println(Arrays.toString(Arrays.copyOfRange(inputArray, i, j)));
+				LOGGER.log(DEBUG, String.valueOf(Arrays.toString(Arrays.copyOfRange(inputArray, i, j))));
 			}
 		}
 	}

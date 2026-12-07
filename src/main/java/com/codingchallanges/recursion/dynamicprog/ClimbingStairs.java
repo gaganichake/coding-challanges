@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.dynamicprog;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * climbingStairs
  * <p>
@@ -21,6 +23,7 @@ import java.util.Map;
  * CTCI 9.1
  */
 public class ClimbingStairs {
+	private static final System.Logger LOGGER = System.getLogger(ClimbingStairs.class.getName());
 
 	private static final Map<Integer, Integer> map = new HashMap<>();
 
@@ -50,12 +53,12 @@ public class ClimbingStairs {
 
 	public static void main(String[] args) {
 
-		System.out.println(climbingStairsWithMap(1));
-		System.out.println(climbingStairsWithMap(2));
-		System.out.println(climbingStairsWithMap(3));
-		System.out.println(climbingStairsWithMap(4));
-		System.out.println(climbingStairsWithMap(5));
-		System.out.println(map);
+		LOGGER.log(INFO, String.valueOf(climbingStairsWithMap(1)));
+		LOGGER.log(INFO, String.valueOf(climbingStairsWithMap(2)));
+		LOGGER.log(INFO, String.valueOf(climbingStairsWithMap(3)));
+		LOGGER.log(INFO, String.valueOf(climbingStairsWithMap(4)));
+		LOGGER.log(INFO, String.valueOf(climbingStairsWithMap(5)));
+		LOGGER.log(INFO, String.valueOf(map));
 
 	}
 

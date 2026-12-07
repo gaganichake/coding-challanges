@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * https://www.hackerrank.com/challenges/icecream-parlor/problem
  * <p>
@@ -22,6 +24,7 @@ import java.util.Map;
  * Compare with https://leetcode.com/problems/two-sum/
  */
 public class IceCreamParlor {
+    private static final System.Logger LOGGER = System.getLogger(IceCreamParlor.class.getName());
 
     /*
      *
@@ -124,8 +127,8 @@ public class IceCreamParlor {
 //      int[] menu = {1, 5, 4, 5, 2};
         int[] menu = {1, 2, 3, 4, 5};
 
-        System.out.println(Arrays.toString(iceCreamParlor(menu, 6)));
-        System.out.println(Arrays.toString(iceCreamParlor2(menu, 6)));
+        LOGGER.log(INFO, String.valueOf(Arrays.toString(iceCreamParlor(menu, 6))));
+        LOGGER.log(INFO, String.valueOf(Arrays.toString(iceCreamParlor2(menu, 6))));
 
     }
 }

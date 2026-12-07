@@ -2,6 +2,9 @@ package com.codingchallanges.array.sort;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 11.1
  * <p>
@@ -9,6 +12,7 @@ import java.util.Arrays;
  * to hold B. Write a method to merge B into A in sorted order.
  */
 public class MergeTwoSortedArrays {
+	private static final System.Logger LOGGER = System.getLogger(MergeTwoSortedArrays.class.getName());
 
 	//This is brute-force approach. Time Complexity: O(a * b)
 	public static void mergeTwoSortedArrays(int[] a, int[] b, int lengthOfA){
@@ -16,7 +20,7 @@ public class MergeTwoSortedArrays {
 		int indexOfA = 0;
 
 		for(int i : b) {
-			System.out.println(i);
+			LOGGER.log(DEBUG, () -> String.valueOf(i));
 			while(i > a[indexOfA]) {
 				indexOfA++;
 			}
@@ -68,7 +72,7 @@ public class MergeTwoSortedArrays {
 //		mergeTwoSortedArrays(a, b, lenghtOfA);
 		mergeTwoSortedArrays2(a, b, lenghtOfA);
 
-		System.out.println(Arrays.toString(a));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(a)));
 
 	}
 

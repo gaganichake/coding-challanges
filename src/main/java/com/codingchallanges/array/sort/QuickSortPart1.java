@@ -3,6 +3,8 @@ package com.codingchallanges.array.sort;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 /**
  * Quick Sort (Partition Sort)
  * <p>
@@ -17,6 +19,7 @@ import java.util.List;
  * each element in right < p, and each element in equal = p.
  */
 public class QuickSortPart1 {
+	private static final System.Logger LOGGER = System.getLogger(QuickSortPart1.class.getName());
 
 	// Using Arrays
 //	private static void quikSortPart1(int[] arr) {
@@ -110,17 +113,17 @@ public class QuickSortPart1 {
 			}
 		}
 
-		System.out.println("left = " + left);
+		LOGGER.log(DEBUG, () -> "left = " + left);
 
-		System.out.println("pivote = [" + pivote + "]");
+		LOGGER.log(DEBUG, () -> "pivote = [" + pivote + "]");
 
-		System.out.println("right = " + right);
+		LOGGER.log(DEBUG, () -> "right = " + right);
 
 		List<Integer> all = new ArrayList<>();
 		all.addAll(left);
 		all.addAll(equals);
 		all.addAll(right);
-		System.out.println(all);
+		LOGGER.log(DEBUG, () -> String.valueOf(all));
 	}
 
 	public static void main(String[] args) {

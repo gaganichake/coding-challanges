@@ -5,6 +5,9 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Oracle Coding Interview: Oct/29/2021
  *
@@ -19,6 +22,7 @@ import java.util.List;
  * Also check opposite problem of this problem MeetingRoomsII: <a href="https://leetcode.com/problems/meeting-rooms-ii/">meeting-rooms-ii</a>
  */
 public class MaxRAMUtilization {
+	private static final System.Logger LOGGER = System.getLogger(MaxRAMUtilization.class.getName());
 
 	public static class Job {
 		int ramUsed;
@@ -66,7 +70,7 @@ public class MaxRAMUtilization {
 	public static long maxRAMUtilization(List<Job> jobs) {
 
 		jobs.sort(new TimeRangeComparator());
-		System.out.println(jobs);
+		LOGGER.log(DEBUG, () -> String.valueOf(jobs));
 
 		LinkedList<Job> mergedJobs = new LinkedList<>();
 
@@ -82,7 +86,7 @@ public class MaxRAMUtilization {
 //		mergedJobs.sort(new RamComparator()); //Option 1
 //		mergedJobs.sort((job1, job2) -> (Integer.compare(job1.ramUsed, job2.ramUsed))); //Option 2
 		mergedJobs.sort(Comparator.comparingInt(job -> job.ramUsed)); //Option 3
-		System.out.println(mergedJobs);
+		LOGGER.log(DEBUG, () -> String.valueOf(mergedJobs));
 
 		return mergedJobs.getLast().ramUsed;
 
@@ -96,7 +100,7 @@ public class MaxRAMUtilization {
 		jobs.add(new Job(3, 1, 3));
 		jobs.add(new Job(4, 5, 6));
 
-		System.out.println(maxRAMUtilization(jobs));
+		LOGGER.log(INFO, String.valueOf(maxRAMUtilization(jobs)));
 
 	}
 

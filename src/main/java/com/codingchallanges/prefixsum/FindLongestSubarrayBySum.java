@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * findLongestSubarrayBySum
  *
@@ -19,10 +22,11 @@ import java.util.TreeMap;
  * of 0.
  */
 public class FindLongestSubarrayBySum {
+    private static final System.Logger LOGGER = System.getLogger(FindLongestSubarrayBySum.class.getName());
 
     public static void main(String[] args) {
         int[] inputArr = {2, 0, 1, 3, 2, 1, 2, 3};
-        System.out.println(Arrays.toString(findLongestSubarrayBySumV2(5, inputArr)));
+        LOGGER.log(INFO, String.valueOf(Arrays.toString(findLongestSubarrayBySumV2(5, inputArr))));
     }
 
     // O(N x N) solution works with 100% test cases but causes execution time error with large data set
@@ -49,7 +53,7 @@ public class FindLongestSubarrayBySum {
                 }
             }
         }
-        System.out.println(Arrays.toString(prefixSum));
+        LOGGER.log(DEBUG, () -> String.valueOf(Arrays.toString(prefixSum)));
         return map.isEmpty() ? new int[]{-1} : map.get(map.lastKey());
     }
 
@@ -64,7 +68,7 @@ public class FindLongestSubarrayBySum {
 
             prefixSum[i + 1] = prefixSum[i] + arr[i];
         }
-        System.out.println(Arrays.toString(prefixSum));
+        LOGGER.log(DEBUG, () -> String.valueOf(Arrays.toString(prefixSum)));
 
         for (int i = 1; i < prefixSum.length; i++) {
 
@@ -115,7 +119,7 @@ public class FindLongestSubarrayBySum {
         }
 
         //System.out.println("max:"+max);
-        System.out.println(map);
+        LOGGER.log(DEBUG, () -> String.valueOf(map));
 
         return length == 0 ? new int[]{-1} : result;
     }

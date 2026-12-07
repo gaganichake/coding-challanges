@@ -1,5 +1,7 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Write a function to revere a String.
  * <p>
@@ -7,6 +9,7 @@ package com.codingchallanges.array.string;
  * September 18, 2020
  */
 public class ReverseString {
+	private static final System.Logger LOGGER = System.getLogger(ReverseString.class.getName());
 
 	// Using StringBuffer. O(1)
 	public static String reverseString1(String s) {
@@ -47,10 +50,10 @@ public class ReverseString {
 
 	public static void main(String[] args) {
 
-		System.out.println(reverseString(""));
-		System.out.println(reverseString("a"));
-		System.out.println(reverseString("abcdef"));
-		System.out.println(reverseString("abcdefg"));
+		LOGGER.log(INFO, String.valueOf(reverseString("")));
+		LOGGER.log(INFO, String.valueOf(reverseString("a")));
+		LOGGER.log(INFO, String.valueOf(reverseString("abcdef")));
+		LOGGER.log(INFO, String.valueOf(reverseString("abcdefg")));
 	}
 
 }

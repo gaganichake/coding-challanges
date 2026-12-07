@@ -3,6 +3,8 @@ package com.codingchallanges.tree.tries;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.hackerrank.com/challenges/contacts/problem
  * 
@@ -12,6 +14,7 @@ import java.util.List;
  * The function accepts 2D_STRING_ARRAY queries as parameter.
  */
 public class Contacts {
+	private static final System.Logger LOGGER = System.getLogger(Contacts.class.getName());
 
 	public static List<Integer> contacts(List<String> queries) {
 
@@ -44,7 +47,7 @@ public class Contacts {
 		queries.add("find edw");
 		queries.add("find a");
 		
-		System.out.println(contacts(queries));
+		LOGGER.log(INFO, String.valueOf(contacts(queries)));
 	}
 
 }

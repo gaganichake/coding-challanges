@@ -2,7 +2,10 @@ package com.codingchallanges.array.histogram;
 
 import com.codingchallanges.stack.Stack;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class LargestSquareArea {
+    private static final System.Logger LOGGER = System.getLogger(LargestSquareArea.class.getName());
 
     // Find area of biggest square in a histogram
     public static int biggestSquareArea(int[] hist) {
@@ -69,8 +72,8 @@ public class LargestSquareArea {
         int[] hist = { 2, 4, 16, 7, 6, 2, 10 };
         int[] hist2 = {1,8,6,2,5,4,8,3,7};
 
-        System.out.println("SquareArea = " + biggestSquareArea(hist));
-        System.out.println("SquareArea = " + biggestSquareArea(hist2));
+        LOGGER.log(INFO, "SquareArea = " + biggestSquareArea(hist));
+        LOGGER.log(INFO, "SquareArea = " + biggestSquareArea(hist2));
 
     }
 }

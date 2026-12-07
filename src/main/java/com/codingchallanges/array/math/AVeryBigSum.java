@@ -3,6 +3,8 @@ package com.codingchallanges.array.math;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/a-very-big-sum/problem">a-very-big-sum</a>
  * <p>
@@ -11,6 +13,7 @@ import java.util.stream.Collectors;
  * where n is the length of input array
  */
 public class AVeryBigSum {
+	private static final System.Logger LOGGER = System.getLogger(AVeryBigSum.class.getName());
 
 	//Using long type when number are bigger that integer
 	static long aVeryBigSum(long[] ar) {
@@ -29,6 +32,6 @@ public class AVeryBigSum {
 
 		long result = aVeryBigSum(ar);
 
-		System.out.println(result);
+		LOGGER.log(INFO, String.valueOf(result));
 	}
 }

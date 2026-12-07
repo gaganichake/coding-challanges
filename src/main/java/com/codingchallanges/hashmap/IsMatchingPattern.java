@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.Objects;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Facebook Coding interview
  * May 29, 2024
@@ -21,6 +23,7 @@ import java.util.Objects;
  * }
  */
 public class IsMatchingPattern {
+    private static final System.Logger LOGGER = System.getLogger(IsMatchingPattern.class.getName());
 
     private static boolean isMatchingPattern(String pattern, String target) {
 
@@ -66,19 +69,19 @@ public class IsMatchingPattern {
 
     public static void main(String[] args) {
 
-        System.out.println("true : " + isMatchingPattern("i18n", "internationalization"));
-        System.out.println("true : " + isMatchingPattern("k8s", "kubernetes"));
-        System.out.println("true : " + isMatchingPattern("8", "facebook"));
-        System.out.println("true : " + isMatchingPattern("f3b3", "facebook"));
-        System.out.println("true : " + isMatchingPattern("facebook", "facebook"));
-        System.out.println("false : " + isMatchingPattern("Facebook", "facebook"));
-        System.out.println("false : " + isMatchingPattern("", "computer"));
-        System.out.println("false : " + isMatchingPattern("computer", ""));
-        System.out.println("true : " + isMatchingPattern("9", "9"));
-        System.out.println("true : " + isMatchingPattern("18", "18"));
-        System.out.println("true : " + isMatchingPattern("i18n", "i18n"));
-        System.out.println("true : " + isMatchingPattern("i18nz", "i18nz"));
-        System.out.println("false : " + isMatchingPattern("i18n", "i18nz")); // this test cases requires reverse String comparison.
+        LOGGER.log(INFO, "true : " + isMatchingPattern("i18n", "internationalization"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("k8s", "kubernetes"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("8", "facebook"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("f3b3", "facebook"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("facebook", "facebook"));
+        LOGGER.log(INFO, "false : " + isMatchingPattern("Facebook", "facebook"));
+        LOGGER.log(INFO, "false : " + isMatchingPattern("", "computer"));
+        LOGGER.log(INFO, "false : " + isMatchingPattern("computer", ""));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("9", "9"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("18", "18"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("i18n", "i18n"));
+        LOGGER.log(INFO, "true : " + isMatchingPattern("i18nz", "i18nz"));
+        LOGGER.log(INFO, "false : " + isMatchingPattern("i18n", "i18nz")); // this test cases requires reverse String comparison.
     }
 
 }

@@ -1,6 +1,9 @@
 package com.codingchallanges.array.binarysearch;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class BinarySearchOnStrings {
+    private static final System.Logger LOGGER = System.getLogger(BinarySearchOnStrings.class.getName());
 
     static int findBook(String[] books, int start, int end, String target) {
         // Base case condition to stop recursion
@@ -26,6 +29,6 @@ public class BinarySearchOnStrings {
         String[] library = {"Alice in Wonderland", "Moby Dick", "The Great Gatsby", "War and Peace"};
         String bookToFind = "The Great Gatsby"; // Book we want to find
         int result = findBook(library, 0, library.length - 1, bookToFind);
-        System.out.println("The book '" + bookToFind + "' is at index: " + result);
+        LOGGER.log(INFO, "The book '" + bookToFind + "' is at index: " + result);
     }
 }

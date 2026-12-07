@@ -1,17 +1,20 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 // April 2025 interview
 // Write a function that coverts string "DDDTTYYDD" to string "3D2T2Y2D"
 // Single occurrences should represent without the number, so "Z" should be "Z", not "1Z"
 
 public class StringCompressor {
+    private static final System.Logger LOGGER = System.getLogger(StringCompressor.class.getName());
 
     public static void main(String[] args) {
 
-        System.out.println(stringCompressor("DDDTTYYDD"));
-        System.out.println(stringCompressor("Z"));
-        System.out.println(stringCompressor("ZDDDTTZYYDDZ"));
-        System.out.println(stringCompressor(""));
+        LOGGER.log(INFO, String.valueOf(stringCompressor("DDDTTYYDD")));
+        LOGGER.log(INFO, String.valueOf(stringCompressor("Z")));
+        LOGGER.log(INFO, String.valueOf(stringCompressor("ZDDDTTZYYDDZ")));
+        LOGGER.log(INFO, String.valueOf(stringCompressor("")));
     }
 
     private static String stringCompressor(String s) {

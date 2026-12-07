@@ -1,10 +1,13 @@
 package com.codingchallanges.recursion.dynamicprog;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.youtube.com/watch?v=P8Xa2BitN3I&feature=youtu.be
  */
 public class CountThePath {
-	
+	private static final System.Logger LOGGER = System.getLogger(CountThePath.class.getName());
+
 	public static void main(String[] arg) {
 		
 		boolean[][] grid = {
@@ -17,9 +20,9 @@ public class CountThePath {
 				{true, false, true, true, true, false, true, true},
 				{true, true, true, true, true, true, true, true}};
 		
-		System.out.println("Count="+countPaths(grid, 0, 0));
+		LOGGER.log(INFO, "Count="+countPaths(grid, 0, 0));
 		
-		System.out.println("Memorized Count="+countPathsMemorize(grid, 0, 0));
+		LOGGER.log(INFO, "Memorized Count="+countPathsMemorize(grid, 0, 0));
 		
 	}
 

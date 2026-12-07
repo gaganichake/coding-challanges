@@ -3,6 +3,8 @@ package com.codingchallanges.hashmap;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * containsCloseNums
  *
@@ -18,6 +20,7 @@ import java.util.Map;
  * The absolute difference between the positions of the two 2s is 3, which is more than k.
  */
 public class ContainsCloseNums {
+	private static final System.Logger LOGGER = System.getLogger(ContainsCloseNums.class.getName());
 
 	/*
 	 * Tests passed: 23/24. Execution time limit exceeded: Program exceeded the
@@ -63,11 +66,11 @@ public class ContainsCloseNums {
 		int[] nums = {0, 1, 2, 3, 5, 2};
 		int k = 3;
 
-		System.out.println(containsCloseNums(nums, k)); // Expected true
+		LOGGER.log(INFO, String.valueOf(containsCloseNums(nums, k))); // Expected true
 
 		nums = new int[]{0, 1, 2, 3, 5, 2};
 		k = 2;
-		System.out.println(containsCloseNums(nums, k)); // Expected false
+		LOGGER.log(INFO, String.valueOf(containsCloseNums(nums, k))); // Expected false
 	}
 
 }

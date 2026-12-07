@@ -2,6 +2,9 @@ package com.codingchallanges.tree.heap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.hackerrank.com/challenges/find-the-running-median/problem
  * CTCI: Number are randomly generated and stored into an (expanding) array. How would you keep track of the median?
@@ -11,6 +14,7 @@ import java.util.*;
  * Approach 2: Using MinHeap & MaxHeap
  */
 public class TrackMedian {
+	private static final System.Logger LOGGER = System.getLogger(TrackMedian.class.getName());
 
 	// Approach 2: Using MinHeap & MaxHeap
 //	public Integer findMedian(List<Integer> arrayList) {
@@ -83,19 +87,19 @@ public class TrackMedian {
 			maxHeap.add(minHeap.poll());
 		}
 
-		System.out.println("MinHeap: " + minHeap);
-		System.out.println("MaxHeap: " + maxHeap);
+		LOGGER.log(DEBUG, () -> "MinHeap: " + minHeap);
+		LOGGER.log(DEBUG, () -> "MaxHeap: " + maxHeap);
 	}	
 
 	public static void main(String[] args) {
 
 		List<Integer> arrayList = Arrays.asList(2, 10, 21, 23, 23, 38, 38, 1027892);// Expanding & unsorted array
 
-		System.out.println(arrayList);
+		LOGGER.log(INFO, String.valueOf(arrayList));
 
 		TrackMedian trackMedian = new TrackMedian();
 
-		System.out.println("Median = " + trackMedian.findMedian(arrayList));
+		LOGGER.log(INFO, "Median = " + trackMedian.findMedian(arrayList));
 
 	}
 }

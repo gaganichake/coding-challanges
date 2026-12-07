@@ -2,6 +2,9 @@ package com.codingchallanges.array.twopointers;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/move-zeroes/">move-zeroes</a>
  * <p>
@@ -11,6 +14,7 @@ import java.util.Arrays;
  * Note that you must do this in-place without making a copy of the array.
  **/
 public class MoveZero {
+    private static final System.Logger LOGGER = System.getLogger(MoveZero.class.getName());
 
     // Two pointers approach
     // tips: do not push the zero's to the end. Rather bring non-zero numbers to the beginning.
@@ -25,7 +29,7 @@ public class MoveZero {
                 nums[i] = temp;
                 z++;
                 }
-            System.out.println("process : " + Arrays.toString(nums));
+            LOGGER.log(DEBUG, () -> "process : " + Arrays.toString(nums));
             }
         }
 
@@ -35,11 +39,11 @@ public class MoveZero {
 //		int[] array = {2,0,4,5,0,1};
       int[] array = {0,0,7,0,0,9};
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		moveZeroes(array);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 
 		//Output: [1,3,12,0,0]
 	}

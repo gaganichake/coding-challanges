@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.dynamicprog;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/decode-ways/
  * 
@@ -22,6 +24,7 @@ import java.util.Map;
  *
  */
 public class DecodeWays {
+	private static final System.Logger LOGGER = System.getLogger(DecodeWays.class.getName());
 
 	private static final Map<Integer, Integer> map = new HashMap<>();
 
@@ -89,26 +92,26 @@ public class DecodeWays {
 
 	public static void main(String[] args) {
 
-		System.out.println("Input: null, output: " + numDecodings(null));
+		LOGGER.log(INFO, "Input: null, output: " + numDecodings(null));
 
-		System.out.println("Input: \"\", output: " + numDecodings(""));
+		LOGGER.log(INFO, "Input: \"\", output: " + numDecodings(""));
 
-		System.out.println("Input: 0, output: " + numDecodings("0"));
+		LOGGER.log(INFO, "Input: 0, output: " + numDecodings("0"));
 
-		System.out.println("Input: 000, output: " + numDecodings("000"));
+		LOGGER.log(INFO, "Input: 000, output: " + numDecodings("000"));
 
-		System.out.println("Input: 6, output: " + numDecodings("6"));
+		LOGGER.log(INFO, "Input: 6, output: " + numDecodings("6"));
 
-		System.out.println("Input: 26, output: " + numDecodings("26"));
+		LOGGER.log(INFO, "Input: 26, output: " + numDecodings("26"));
 
-		System.out.println("Input: 27, output: " + numDecodings("27"));
+		LOGGER.log(INFO, "Input: 27, output: " + numDecodings("27"));
 
-		System.out.println("Input: 226, output: " + numDecodings("226"));
+		LOGGER.log(INFO, "Input: 226, output: " + numDecodings("226"));
 		// Output: BZ (2, 26), VF (22, 6), BBF (B, B, F)
 
-		System.out.println("Input: 9875, output: " + numDecodings("9875"));
+		LOGGER.log(INFO, "Input: 9875, output: " + numDecodings("9875"));
 
-		System.out.println("Input: 98765327, output: " + numDecodings("98765327"));
+		LOGGER.log(INFO, "Input: 98765327, output: " + numDecodings("98765327"));
 
 	}
 }

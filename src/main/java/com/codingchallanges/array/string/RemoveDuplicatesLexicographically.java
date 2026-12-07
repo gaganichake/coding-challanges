@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Google technical interview (I) Sep/17/2021
  * <p>
@@ -12,6 +14,7 @@ import java.util.Map;
  * unique characters in lexicographically order.
  */
 public class RemoveDuplicatesLexicographically {
+	private static final System.Logger LOGGER = System.getLogger(RemoveDuplicatesLexicographically.class.getName());
 
 	public static String removeDuplicatesLexicographically(String s) {
 
@@ -90,12 +93,12 @@ public class RemoveDuplicatesLexicographically {
 
 	public static void main(String[] args) {
 
-		System.out.println(removeDuplicatesLexicographically2("level"));//Expected output : evl
-		System.out.println(removeDuplicatesLexicographically2("p"));//Expected output : p
-		System.out.println(removeDuplicatesLexicographically2("pp"));//Expected output : p
-		System.out.println(removeDuplicatesLexicographically2("ppaappaa"));//Expected output : ap
-		System.out.println(removeDuplicatesLexicographically2("character"));//Expected output : chater
-		System.out.println(removeDuplicatesLexicographically2("lexicographically"));//Expected output : excographily
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("level")));//Expected output : evl
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("p")));//Expected output : p
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("pp")));//Expected output : p
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("ppaappaa")));//Expected output : ap
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("character")));//Expected output : chater
+		LOGGER.log(INFO, String.valueOf(removeDuplicatesLexicographically2("lexicographically")));//Expected output : excographily
 
 	}
 

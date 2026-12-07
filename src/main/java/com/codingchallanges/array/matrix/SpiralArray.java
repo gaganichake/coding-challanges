@@ -2,6 +2,8 @@ package com.codingchallanges.array.matrix;
 
 import com.codingchallanges.array.Utility;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * 2D Spiral Array
  * <p>
@@ -91,6 +93,7 @@ import com.codingchallanges.array.Utility;
  * 2-1, 1+0, 3, 17 - Limit reached. 17 > 16 (4x4)
  */
 public class SpiralArray {
+	private static final System.Logger LOGGER = System.getLogger(SpiralArray.class.getName());
 
 	// Backtracking
 	public static int[][] genSpiral(int n) {
@@ -145,7 +148,7 @@ public class SpiralArray {
 
 		int[][] twoDArray = genSpiral(3);
 
-		System.out.println(Utility.printArray(twoDArray));
+		LOGGER.log(INFO, String.valueOf(Utility.printArray(twoDArray)));
 
 	}
 }

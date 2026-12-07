@@ -1,6 +1,9 @@
 package com.codingchallanges.linkedlist;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class ListNode<T> {
+	private static final System.Logger LOGGER = System.getLogger(ListNode.class.getName());
 
 	public T value;
 	public ListNode<T> next;
@@ -205,63 +208,63 @@ public class ListNode<T> {
 
 		ListNode<Integer> linkedList = new ListNode<>(2);
 
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
 //		System.out.println("Append 2");
 //		linkedList.append(2);
-		System.out.println("Append 4");
+		LOGGER.log(INFO, "Append 4");
 		linkedList.append(4);
-		System.out.println("Append 6");
+		LOGGER.log(INFO, "Append 6");
 		linkedList.append(6);
-		System.out.println("Append 8");
+		LOGGER.log(INFO, "Append 8");
 		linkedList.append(8);
-		System.out.println("Append 10");
+		LOGGER.log(INFO, "Append 10");
 		linkedList.append(10);
 
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Push 1");
+		LOGGER.log(INFO, "Push 1");
 		linkedList.push(1);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 5 after 4");
+		LOGGER.log(INFO, "Insert 5 after 4");
 		linkedList.insertAfter(5, 4);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 7 before 8");
+		LOGGER.log(INFO, "Insert 7 before 8");
 		linkedList.insertBefore(7, 8);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 0 and position 0");
+		LOGGER.log(INFO, "Insert 0 and position 0");
 		linkedList.insertAtPosition(0, 0);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 3 at position 3");
+		LOGGER.log(INFO, "Insert 3 at position 3");
 		linkedList.insertAtPosition(3, 3);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 9 at position 9");
+		LOGGER.log(INFO, "Insert 9 at position 9");
 		linkedList.insertAtPosition(9, 9);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 11 at poistion 11");
+		LOGGER.log(INFO, "Insert 11 at poistion 11");
 		linkedList.insertAtPosition(11, 11);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Insert 13 at poistion 13 (This position does not exist)");
+		LOGGER.log(INFO, "Insert 13 at poistion 13 (This position does not exist)");
 		linkedList.insertAtPosition(13, 13);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Delete 0");
+		LOGGER.log(INFO, "Delete 0");
 		linkedList.deleteWithValue(0);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Delete 7");
+		LOGGER.log(INFO, "Delete 7");
 		linkedList.deleteWithValue(7);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
-		System.out.println("Delete 13");
+		LOGGER.log(INFO, "Delete 13");
 		linkedList.deleteWithValue(13);
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 	}
 }

@@ -8,7 +8,10 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class HasPathBFS {
+    private static final System.Logger LOGGER = System.getLogger(HasPathBFS.class.getName());
 
     /*
      * Check if there is a path exist from one Node to another Node.
@@ -85,8 +88,8 @@ public class HasPathBFS {
 
         graph.addEdges(edges);
 
-        System.out.println(graph);
+        LOGGER.log(INFO, String.valueOf(graph));
 
-        System.out.println("Has path from 1 to 4? : " + hasPathBFS(new Node(1), new Node(4)));
+        LOGGER.log(INFO, "Has path from 1 to 4? : " + hasPathBFS(new Node(1), new Node(4)));
     }
 }

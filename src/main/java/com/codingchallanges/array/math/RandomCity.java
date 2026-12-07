@@ -4,6 +4,9 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Facebook Coding interview
  * May 29, 2024
@@ -29,13 +32,14 @@ import java.util.TreeMap;
  */
 
 public class RandomCity {
+    private static final System.Logger LOGGER = System.getLogger(RandomCity.class.getName());
 
     public static void main(String[] args) {
 
         String[][] cityTable = new String[][]{{"NY", "8"}, {"CH", "5"},{"SF", "7"}};
 
 //        System.out.println("City code = " + getRandomCity(cityTable));
-        System.out.println("City code = " + getRandomCityWithoutUsingMap(cityTable));
+        LOGGER.log(INFO, "City code = " + getRandomCityWithoutUsingMap(cityTable));
     }
 
     private static String getRandomCity(String[][] cityTable){
@@ -51,11 +55,11 @@ public class RandomCity {
             map.put(totalWeightage, pair[0]);
         }
 
-        System.out.println(map);
-        System.out.println("totalWeightage = " + totalWeightage);
+        LOGGER.log(DEBUG, () -> String.valueOf(map));
+        LOGGER.log(DEBUG, "totalWeightage = " + totalWeightage);
 
         int randomNumber = (int)(Math.random() * totalWeightage+1);
-        System.out.println("randomNumber = " + randomNumber);
+        LOGGER.log(DEBUG, () -> "randomNumber = " + randomNumber);
         int prevAccumulatedWeightage = 0;
 
         for(Integer accumulatedWeightage : map.keySet()) {
@@ -72,10 +76,10 @@ public class RandomCity {
     private static String getRandomCityWithoutUsingMap(String[][] cityTable){
 
         int totalWeightage = Arrays.stream(cityTable).mapToInt(l -> Integer.parseInt(l[1])).sum();
-        System.out.println("totalWeightage = " + totalWeightage);
+        LOGGER.log(DEBUG, () -> "totalWeightage = " + totalWeightage);
 
         int randomNumber = (int)(Math.random() * totalWeightage+1);
-        System.out.println("randomNumber = " + randomNumber);
+        LOGGER.log(DEBUG, () -> "randomNumber = " + randomNumber);
 
         int accumulatedWeightage = 0;
 

@@ -1,5 +1,7 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/designer-pdf-viewer/problem">designer-pdf-viewer</a>
  * <p>
@@ -14,6 +16,7 @@ package com.codingchallanges.array.string;
  * are 1mm wide.
  */
 public class DesignerPDFViewer {
+	private static final System.Logger LOGGER = System.getLogger(DesignerPDFViewer.class.getName());
 
 	/*
 	 * Time complexity: O(n) Space complexity: O(n) where n is the length of input
@@ -76,6 +79,6 @@ public class DesignerPDFViewer {
 
 		int size = getHighlightedAreaSize(h, word);
 
-		System.out.println("Size = " + size);
+		LOGGER.log(INFO, "Size = " + size);
 	}
 }

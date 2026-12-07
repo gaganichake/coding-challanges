@@ -3,12 +3,15 @@ package com.codingchallanges.array.string;
 import java.util.HashSet;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 1.1
  * <p>
  * Implement an algorithm to determine if a string has all unique characters.
  */
 public class UniqueCharString {
+	private static final System.Logger LOGGER = System.getLogger(UniqueCharString.class.getName());
 
 	public static boolean isUniqueCharString(String s) {
 
@@ -30,7 +33,7 @@ public class UniqueCharString {
 
 	public static void main(String[] args) {
 
-		System.out.println("Is unique Character String : " + isUniqueCharString("Gagan"));
+		LOGGER.log(INFO, "Is unique Character String : " + isUniqueCharString("Gagan"));
 
 //		for(int i = 0; i <128 ; i++) {
 //			System.out.println(i + " = " + (char) i);

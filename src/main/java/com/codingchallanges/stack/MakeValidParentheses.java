@@ -11,8 +11,11 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
 
+import static java.lang.System.Logger.Level.INFO;
+
 
 public class MakeValidParentheses {
+	private static final System.Logger LOGGER = System.getLogger(MakeValidParentheses.class.getName());
 
 	// Approach 1: Using a Stack and String Builder
 	public static String minRemoveToMakeValid(String s) {
@@ -82,19 +85,19 @@ public class MakeValidParentheses {
 	public static void main(String[] args) {
 		String s1 = "a)b(c)d";
 //		Output: "ab(c)d
-		System.out.println(minRemoveToMakeValid(s1));
+		LOGGER.log(INFO, String.valueOf(minRemoveToMakeValid(s1)));
 		
 		String s2 = "))((";
-		System.out.println(minRemoveToMakeValid(s2));
+		LOGGER.log(INFO, String.valueOf(minRemoveToMakeValid(s2)));
 		//Output: ""
 		
 		String s3 = "(a(b(c)d)";
-		System.out.println(minRemoveToMakeValid(s3));
+		LOGGER.log(INFO, String.valueOf(minRemoveToMakeValid(s3)));
 		//Output: "a(b(c)d)"
 		//Other valid results are (ab(c)d), (a(bc)d) however this algorithm does not cover them. See another algorithm https://leetcode.com/problems/remove-invalid-parentheses/
 
 		String s4 = "(a(b(c)d)(";
-		System.out.println(minRemoveToMakeValid(s4));
+		LOGGER.log(INFO, String.valueOf(minRemoveToMakeValid(s4)));
 		//Output: "a(b(c)d)"
 	}
 

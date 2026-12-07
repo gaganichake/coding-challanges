@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedList;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/meeting-rooms-ii/">meeting-rooms-ii</a>
  *
@@ -15,6 +17,7 @@ import java.util.LinkedList;
  * Also check opposite problem: MaxRAMUtilization
  */
 public class MeetingRoomsII {
+    private static final System.Logger LOGGER = System.getLogger(MeetingRoomsII.class.getName());
 
     private static class IntervalsComparator implements Comparator<int[]>{
 
@@ -93,8 +96,8 @@ public class MeetingRoomsII {
 		int[][] intervals = { {0, 30}, {5, 10}, {15, 20} };
 //		int[][] intervals = { {7, 10}, {2, 4} };
 
-		System.out.println(minMeetingRooms(intervals));
-		System.out.println(minMeetingRoomsV2(intervals));
+		LOGGER.log(INFO, String.valueOf(minMeetingRooms(intervals)));
+		LOGGER.log(INFO, String.valueOf(minMeetingRoomsV2(intervals)));
 	}
 
 }

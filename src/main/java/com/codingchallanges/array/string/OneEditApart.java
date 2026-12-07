@@ -1,5 +1,8 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+import static java.lang.System.Logger.Level.DEBUG;
+
 /**
  * Edit Distance
  * <p>
@@ -37,17 +40,18 @@ package com.codingchallanges.array.string;
  *
  */
 public class OneEditApart {
+	private static final System.Logger LOGGER = System.getLogger(OneEditApart.class.getName());
 
 	public static void main(String[] args) {
 
-		System.out.println(isOneEditDistance1("cat", "dog"));//false
-		System.out.println(isOneEditDistance1("cat", "cats"));//true
-		System.out.println(isOneEditDistance1("cat", "cut"));//true
-		System.out.println(isOneEditDistance1("cat", "cast"));//true
-		System.out.println(isOneEditDistance1("cat", "at"));//true
-		System.out.println(isOneEditDistance1("cat", "act"));//false
-		System.out.println(isOneEditDistance1("abcc", "accc"));//true
-		System.out.println(isOneEditDistance1("abc", "abc"));//false
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "dog")));//false
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "cats")));//true
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "cut")));//true
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "cast")));//true
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "at")));//true
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("cat", "act")));//false
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("abcc", "accc")));//true
+		LOGGER.log(INFO, String.valueOf(isOneEditDistance1("abc", "abc")));//false
 	}
 
 	public static boolean isOneEditDistance1(String shorter, String longer) {
@@ -122,7 +126,7 @@ public class OneEditApart {
 
 	private static boolean isOneEditDistance3(String key, String doc) {
 
-		System.out.print("key = " + key + ", doc = " + doc + " | ");
+		LOGGER.log(DEBUG, () -> "key = " + key + ", doc = " + doc);
 
 		return  (key.length() == doc.length() && processSameLength(key, doc))
 				|| processDiffLength(key, doc);

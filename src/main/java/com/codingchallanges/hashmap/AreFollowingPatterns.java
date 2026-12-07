@@ -5,6 +5,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * areFollowingPatterns
  *
@@ -25,10 +28,11 @@ import java.util.stream.IntStream;
  * patterns.length = strings.length
  */
 public class AreFollowingPatterns {
+    private static final System.Logger LOGGER = System.getLogger(AreFollowingPatterns.class.getName());
 
     public static void main(String[] args) {
-        System.out.println(areFollowingPatternsHashMap(new String[]{"cat", "dog", "dog"}, new String[] {"a", "b", "b"})); // true
-        System.out.println(areFollowingPatternsHashMap(new String[]{"cat", "dog", "doggy"}, new String[] {"a", "b", "b"})); // false
+        LOGGER.log(INFO, String.valueOf(areFollowingPatternsHashMap(new String[]{"cat", "dog", "dog"}, new String[] {"a", "b", "b"}))); // true
+        LOGGER.log(INFO, String.valueOf(areFollowingPatternsHashMap(new String[]{"cat", "dog", "doggy"}, new String[] {"a", "b", "b"}))); // false
     }
 
     // This is a working solution. Passed all tests. However, it does not use HashTable. Time complexity: O(n^2)
@@ -55,7 +59,7 @@ public class AreFollowingPatterns {
         //if(strings.length != patterns.length) return false;//Not required. It is a guaranteed constraint.
 
         Map<String, List<Integer>> patternMap = convertToHashMap(patterns);
-        System.out.println("patternMap = " + patternMap);
+        LOGGER.log(DEBUG, () -> "patternMap = " + patternMap);
         // Time: O(n)
         for(List<Integer> list : patternMap.values()){
 

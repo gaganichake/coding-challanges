@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Stack;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class Waiter {
+    private static final System.Logger LOGGER = System.getLogger(Waiter.class.getName());
 
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
@@ -62,14 +65,14 @@ public class Waiter {
         public void printStacksB() {
             for (Stack<Integer> stack : mBStacks) {
                 while (!stack.empty()) {
-                    System.out.println(stack.pop());
+                    LOGGER.log(DEBUG, () -> String.valueOf(stack.pop()));
                 }
             }
         }
 
         public void printCurrentStack() {
             while (!mCurrentStack.empty()) {
-                    System.out.println(mCurrentStack.pop());
+                    LOGGER.log(DEBUG, () -> String.valueOf(mCurrentStack.pop()));
             }
         }
 

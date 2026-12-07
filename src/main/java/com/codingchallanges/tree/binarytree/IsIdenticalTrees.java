@@ -1,11 +1,14 @@
 package com.codingchallanges.tree.binarytree;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.geeksforgeeks.org/write-c-code-to-determine-if-two-trees-are-identical/
  * 
  * Also see boolean isTreeSymmetric(TreeNode t)
  */
 public class IsIdenticalTrees {
+	private static final System.Logger LOGGER = System.getLogger(IsIdenticalTrees.class.getName());
 
 	public static boolean isIdenticalTrees(TreeNode<Integer> a, TreeNode<Integer> b) {
 
@@ -28,9 +31,9 @@ public class IsIdenticalTrees {
         root2.left.right = new TreeNode<>(5);
   
         if (isIdenticalTrees(root1, root2))
-            System.out.println("Both trees are identical");
+            LOGGER.log(INFO, "Both trees are identical");
         else
-            System.out.println("Trees are not identical");
+            LOGGER.log(INFO, "Trees are not identical");
 
 	}
 

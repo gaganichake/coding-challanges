@@ -4,12 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
+
 /*
  * https://www.hackerrank.com/challenges/swap-nodes-algo/problem
  *
  */
 
 public class SwapNodes {
+    private static final System.Logger LOGGER = System.getLogger(SwapNodes.class.getName());
+
     static class Node {
         int value;
         int left;
@@ -86,7 +91,6 @@ public class SwapNodes {
             }
         }
         printInOrder(mNodes.get(0));
-        System.out.println();
     }
     private static void printInOrder(Node node) {
         if (node == null || node.value == -1) {
@@ -95,7 +99,7 @@ public class SwapNodes {
         if (node.left != -1) {
             printInOrder(mNodes.get(node.left - 1));
         }
-        System.out.print(node.value + " ");
+        LOGGER.log(DEBUG, () -> String.valueOf(node.value));
         if (node.right != -1) {
             printInOrder(mNodes.get(node.right - 1));
         }

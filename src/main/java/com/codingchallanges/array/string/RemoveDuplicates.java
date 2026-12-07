@@ -3,7 +3,10 @@ package com.codingchallanges.array.string;
 import java.util.HashSet;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class RemoveDuplicates {
+	private static final System.Logger LOGGER = System.getLogger(RemoveDuplicates.class.getName());
 
 	public static String removeDuplicates(String s) {
 
@@ -29,7 +32,7 @@ public class RemoveDuplicates {
 
 	public static void main(String[] args) {
 
-		System.out.println(removeDuplicates("ABCDEEFGHAIJCDKLMNOGPQRSTUVVUWXYZ"));
+		LOGGER.log(INFO, String.valueOf(removeDuplicates("ABCDEEFGHAIJCDKLMNOGPQRSTUVVUWXYZ")));
 
 	}
 

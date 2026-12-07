@@ -2,6 +2,8 @@ package com.codingchallanges.array.sort;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/insertionsort2">insertionsort2</a>
  * <p>
@@ -43,6 +45,7 @@ import java.util.Arrays;
  *
  */
 public class InsertionSort {
+	private static final System.Logger LOGGER = System.getLogger(InsertionSort.class.getName());
 
 	/*
 	 * Time complexity: O(n x n)
@@ -97,11 +100,11 @@ public class InsertionSort {
 		int[] array = { 3, 4, 7, 5, 6, 2, 1 };
 
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		int[] sortedArray = insertionSort2(array);
 
-		System.out.println("After: " + Arrays.toString(sortedArray));
+		LOGGER.log(INFO, "After: " + Arrays.toString(sortedArray));
 	}
 
 

@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Counting Triangles
  * <p>
@@ -44,7 +46,7 @@ import java.util.Set;
  */
 
 public class CountDistinctTriangles {
-
+	private static final System.Logger LOGGER = System.getLogger(CountDistinctTriangles.class.getName());
 
 	static class Sides {
 		int a;
@@ -132,7 +134,7 @@ public class CountDistinctTriangles {
 		int expected_1 = 3;
 		int output_1 = countDistinctTriangles(arr_1);
 //	    check(expected_1, output_1);
-		System.out.println(output_1);
+		LOGGER.log(INFO, String.valueOf(output_1));
 
 		ArrayList<Sides> arr_2 = new ArrayList<>();
 		arr_2.add(new Sides(3, 4, 5));
@@ -141,7 +143,7 @@ public class CountDistinctTriangles {
 		int expected_2 = 3;
 		int output_2 = countDistinctTriangles(arr_2);
 //	    check(expected_2, output_2);
-		System.out.println(output_2);
+		LOGGER.log(INFO, String.valueOf(output_2));
 
 		// Add your own test cases here
 

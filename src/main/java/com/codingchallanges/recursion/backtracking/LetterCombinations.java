@@ -5,10 +5,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/letter-combinations-of-a-phone-number/
  */
 public class LetterCombinations {
+	private static final System.Logger LOGGER = System.getLogger(LetterCombinations.class.getName());
 
 	private final static Map<String, String>  phone = new HashMap<>();
 
@@ -64,7 +67,7 @@ public class LetterCombinations {
 
 		//System.out.println(letterCombinations(""));
 		//System.out.println(letterCombinations("2"));
-		System.out.println(letterCombinations("23"));
+		LOGGER.log(INFO, String.valueOf(letterCombinations("23")));
 
 	}
 

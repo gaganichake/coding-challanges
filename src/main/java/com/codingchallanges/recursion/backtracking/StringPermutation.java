@@ -3,10 +3,14 @@ package com.codingchallanges.recursion.backtracking;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Design an algorithm to print all permutation of a string. For simplicity, assume all characters are unique.  
  */
 public class StringPermutation {
+	private static final System.Logger LOGGER = System.getLogger(StringPermutation.class.getName());
 
 	/*
 	 * Using recursion
@@ -23,7 +27,7 @@ public class StringPermutation {
 //		 If string is empty
 		if (s.length() == 0) {
 
-			System.out.println(newCombination);
+			LOGGER.log(DEBUG, () -> String.valueOf(newCombination));
 			return;
 		}
 
@@ -60,7 +64,7 @@ public class StringPermutation {
 	private static void generatePermutation(String str, int start, int end) {
 		// Prints the permutations
 		if (start == end - 1)
-			System.out.println(str);
+			LOGGER.log(DEBUG, String.valueOf(str));
 		else {
 			for (int i = start; i < end; i++) {
 				// Swapping the string by fixing a character
@@ -137,8 +141,8 @@ public class StringPermutation {
 //		printPermutation(s);
 //		System.out.println("generatePermutation(s):");
 //		generatePermutation(s);
-		System.out.println("permute(s):");
-		System.out.println(permute(s));
+		LOGGER.log(INFO, "permute(s):");
+		LOGGER.log(INFO, String.valueOf(permute(s)));
 
 	}
 

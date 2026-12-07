@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 /*
  * CreditKarma coding challenge - Nov 8, 2021
  * 
@@ -15,6 +17,7 @@ import java.util.Map;
  */
 
 public class Account {
+	private static final System.Logger LOGGER = System.getLogger(Account.class.getName());
 
 	//Code provided in the problem: start
 	enum CardType {
@@ -93,10 +96,10 @@ public class Account {
 		for (String key : prevMap.keySet()) {
 
 			if (currMap.containsKey(key)) {
-				System.out.println(prevMap.get(key).getName() + ": "
-						+ (currMap.get(key).getBalance() - prevMap.get(key).getBalance()));
+				LOGGER.log(DEBUG, () -> String.valueOf(prevMap.get(key).getName() + ": "
+						+ (currMap.get(key).getBalance() - prevMap.get(key).getBalance())));
 			} else {
-				System.out.println(prevMap.get(key).getName() + ": deleted");
+				LOGGER.log(DEBUG, () -> String.valueOf(prevMap.get(key).getName() + ": deleted"));
 			}
 
 		}
@@ -104,7 +107,7 @@ public class Account {
 		for (String key : currMap.keySet()) {
 
 			if (!prevMap.containsKey(key)) {
-				System.out.println(currMap.get(key).getName() + ": added");
+				LOGGER.log(DEBUG, () -> String.valueOf(currMap.get(key).getName() + ": added"));
 			}
 		}
 
@@ -132,17 +135,17 @@ public class Account {
 
 			if (currentAccounts.contains(prevAccount)) {
 				String key = prevAccount.getName() + prevAccount.getCardType() + prevAccount.getAccountOpened();
-				System.out.println(prevAccount.getName() + ": "
-						+ (int) (currentAccountsMap.get(key).getBalance() - prevAccount.getBalance()));
+				LOGGER.log(DEBUG, () -> String.valueOf(prevAccount.getName() + ": "
+						+ (int) (currentAccountsMap.get(key).getBalance() - prevAccount.getBalance())));
 			} else {
-				System.out.println(prevAccount.getName() + ": deleted");
+				LOGGER.log(DEBUG, () -> String.valueOf(prevAccount.getName() + ": deleted"));
 			}
 		}
 
 		for (Account currAccount : currentAccounts) {
 
 			if (!previousAccounts.contains(currAccount)) {
-				System.out.println(currAccount.getName() + ": added");
+				LOGGER.log(DEBUG, () -> String.valueOf(currAccount.getName() + ": added"));
 			}
 		}
 	}

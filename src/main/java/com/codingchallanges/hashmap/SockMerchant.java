@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Sales by Match
  *
@@ -18,7 +20,7 @@ import java.util.Set;
  * There is one pair of color 1 and one of color 2. There are three odd socks left, one of each color. The number of pairs is 2.
  */
 public class SockMerchant {
-
+	private static final System.Logger LOGGER = System.getLogger(SockMerchant.class.getName());
 
 	//Time Complexity: O(n)
 	public static int sockMerchant(int[] arr) {
@@ -103,8 +105,8 @@ public class SockMerchant {
 
 
 	public static void main(String[] args) {
-		System.out.println(sockMerchant(new int[] {1, 2, 1, 2, 3, 2}));
-		System.out.println(sockMerchant(new int[] {5, 1, 8, 1, 5, 1}));
+		LOGGER.log(INFO, String.valueOf(sockMerchant(new int[] {1, 2, 1, 2, 3, 2})));
+		LOGGER.log(INFO, String.valueOf(sockMerchant(new int[] {5, 1, 8, 1, 5, 1})));
 	}
 
 }

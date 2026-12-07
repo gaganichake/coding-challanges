@@ -1,5 +1,7 @@
 package com.codingchallanges.linkedlist;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/add-two-numbers
  *
@@ -12,6 +14,7 @@ package com.codingchallanges.linkedlist;
  *  the number 0 itself.
  */
 public class AddTwoNumbers {
+	private static final System.Logger LOGGER = System.getLogger(AddTwoNumbers.class.getName());
 
 	/**
 	 * Definition for singly-linked list.
@@ -88,10 +91,10 @@ public class AddTwoNumbers {
 		Node l1 = new Node(2); l1.next = new Node(4); l1.next.next = new Node(3);
 		Node l2 = new Node(5); l2.next = new Node(6); l2.next.next = new Node(6);
 
-		System.out.println(l1);
-		System.out.println(l2);
+		LOGGER.log(INFO, String.valueOf(l1));
+		LOGGER.log(INFO, String.valueOf(l2));
 		Node result = addTwoNumbers(l1, l2);
-		System.out.println(result);
+		LOGGER.log(INFO, String.valueOf(result));
 
 	}
 }

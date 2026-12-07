@@ -2,6 +2,8 @@ package com.codingchallanges.array.math;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * boundedRatio
  * <p>
@@ -13,6 +15,7 @@ import java.util.Arrays;
  * l <= x <= r. Otherwise, b[i] should be set to false
  */
 public class BoundedRatio {
+	private static final System.Logger LOGGER = System.getLogger(BoundedRatio.class.getName());
 
 	static boolean[] boundedRatio(int[] a, int l, int r) {
 
@@ -33,7 +36,7 @@ public class BoundedRatio {
 		int i = 1, r = 3;
 
 		//Expected result: [false, false, true, false, true]
-		System.out.println(Arrays.toString(boundedRatio(a, i, r)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(boundedRatio(a, i, r))));
 	}
 
 }

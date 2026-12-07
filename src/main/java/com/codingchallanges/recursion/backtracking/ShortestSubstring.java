@@ -2,6 +2,8 @@ package com.codingchallanges.recursion.backtracking;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Google technical interview (II) Sep/17/2021
  *
@@ -40,6 +42,7 @@ import java.util.*;
  *
  */
 public class ShortestSubstring {
+    private static final System.Logger LOGGER = System.getLogger(ShortestSubstring.class.getName());
 
     //Brute-force method. Time complexity: O(n x n); Space complexity: O(n)
     public static String shortestSubstring(String str, Set<Character> set) {
@@ -175,8 +178,8 @@ public class ShortestSubstring {
 
         Set<Character> set = new HashSet<>(Arrays.asList(c));
 
-        System.out.println("shortedSubstring = " + shortestSubstring(str, set));
-        System.out.println("shortedSubstringBacktracking = " + shortestSubstringBacktracking(str, set));
-        System.out.println("minSubstringWithAllChars = " + minSubstringWithAllChars(str, "fg"));
+        LOGGER.log(INFO, "shortedSubstring = " + shortestSubstring(str, set));
+        LOGGER.log(INFO, "shortedSubstringBacktracking = " + shortestSubstringBacktracking(str, set));
+        LOGGER.log(INFO, "minSubstringWithAllChars = " + minSubstringWithAllChars(str, "fg"));
     }
 }

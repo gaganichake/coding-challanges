@@ -1,10 +1,13 @@
 package com.codingchallanges.array.binarysearch;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Bitonic Array is an array with increasing values in the beginning and decreasing value at the towards the end.
  * Like a Roller Coaster, Temperature data.
  */
 public class BitonicArraySearch {
+    private static final System.Logger LOGGER = System.getLogger(BitonicArraySearch.class.getName());
 
     public static int findPosition(int[] arr, int x) {
         // find peak
@@ -58,9 +61,9 @@ public class BitonicArraySearch {
         int x = 7;
         int position = findPosition(arr, x);
         if (position == -1) {
-            System.out.println("Element Not Present");
+            LOGGER.log(INFO, "Element Not Present");
         } else {
-            System.out.println("Element Present at Index " + position);
+            LOGGER.log(INFO, "Element Present at Index " + position);
         }
     }
 }

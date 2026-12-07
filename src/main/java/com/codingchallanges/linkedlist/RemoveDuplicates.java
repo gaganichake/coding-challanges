@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * CTCI 2.1
  *
@@ -16,6 +18,7 @@ import java.util.Set;
 
 
 public class RemoveDuplicates {
+	private static final System.Logger LOGGER = System.getLogger(RemoveDuplicates.class.getName());
 
 	//Time: O(1), Space: O(1). Best solution
 	public static void removeDuplicatesUsingBuffer(ListNode<Integer> head) {
@@ -111,13 +114,13 @@ public class RemoveDuplicates {
 //		System.out.println("Append 10");
 		linkedList.append(10);
 
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
 		removeDuplicatesUsingBuffer(linkedList);
 //		removeDuplicatesNoBuffer(linkedList);
 //		removeDuplicatesNoBuffer2(linkedList);
 
-		System.out.println(linkedList);
+		LOGGER.log(INFO, String.valueOf(linkedList));
 
 
 	}

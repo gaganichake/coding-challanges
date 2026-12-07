@@ -2,7 +2,11 @@ package com.codingchallanges.graph.bfs;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class SnakesAndLadders {
+    private static final System.Logger LOGGER = System.getLogger(SnakesAndLadders.class.getName());
+
     private static Map<Integer, Integer> mLadPos;
     private static Map<Integer, Integer> mSnaPos;
 
@@ -11,7 +15,7 @@ public class SnakesAndLadders {
         int numberTests = scanner.nextInt();
         while (numberTests > 0) {
             parseArguments(scanner);
-            System.out.println(printNumberDice());
+            LOGGER.log(INFO, String.valueOf(printNumberDice()));
             numberTests--;
         }
     }

@@ -2,6 +2,8 @@ package com.codingchallanges.recursion.backtracking;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Contiguous Subarrays
  * 
@@ -35,6 +37,7 @@ import java.util.Arrays;
  */
 
 public class ContiguousSubarrays {
+	private static final System.Logger LOGGER = System.getLogger(ContiguousSubarrays.class.getName());
 
 	static int[] countSubarrays(int[] arr) {
 
@@ -73,13 +76,13 @@ public class ContiguousSubarrays {
 		//int[] expected_1 = { 1, 3, 1, 5, 1 };
 		int[] output_1 = countSubarrays(test_1);
 
-		System.out.println(Arrays.toString(output_1));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(output_1)));
 
 		int[] test_2 = { 2, 4, 7, 1, 5, 3 };
 		//int[] expected_2 = { 1, 2, 6, 1, 3, 1 };
 		int[] output_2 = countSubarrays(test_2);
 
-		System.out.println(Arrays.toString(output_2));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(output_2)));
 
 	}
 

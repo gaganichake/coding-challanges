@@ -1,5 +1,7 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * centuryFromYear
  * <p>
@@ -16,6 +18,7 @@ package com.codingchallanges.array.math;
  * solution(year) = 17.
  */
 public class Century {
+	private static final System.Logger LOGGER = System.getLogger(Century.class.getName());
 
 	static int centuryFromYear(int year) {
 
@@ -24,9 +27,9 @@ public class Century {
 
 	public static void main(String[] args) {
 
-		System.out.println(centuryFromYear(1700));
-		System.out.println(centuryFromYear(1905));
-		System.out.println(centuryFromYear(2000));
+		LOGGER.log(INFO, String.valueOf(centuryFromYear(1700)));
+		LOGGER.log(INFO, String.valueOf(centuryFromYear(1905)));
+		LOGGER.log(INFO, String.valueOf(centuryFromYear(2000)));
 	}
 
 }

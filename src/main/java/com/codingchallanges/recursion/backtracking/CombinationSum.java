@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.backtracking;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  *
  * Given an array of distinct integers candidates and a target integer target, return a
@@ -21,6 +23,7 @@ import java.util.List;
  * Compare with https://leetcode.com/problems/subsets/
  */
 public class CombinationSum {
+	private static final System.Logger LOGGER = System.getLogger(CombinationSum.class.getName());
 
 	public static List<List<Integer>> combinationSum(int[] nums, int target) {
 
@@ -61,7 +64,7 @@ public class CombinationSum {
 
 		int[] nums = {1,2};
 
-		System.out.println(combinationSum(nums, 4));
+		LOGGER.log(INFO, String.valueOf(combinationSum(nums, 4)));
 
 	}
 

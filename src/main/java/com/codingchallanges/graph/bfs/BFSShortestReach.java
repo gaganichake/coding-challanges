@@ -2,7 +2,12 @@ package com.codingchallanges.graph.bfs;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
+
 public class BFSShortestReach {
+    private static final System.Logger LOGGER = System.getLogger(BFSShortestReach.class.getName());
+
     private static int mN;
     private static Integer mS;
     private static Map<Integer, Set<Integer>> mNodeToNeigh;
@@ -38,17 +43,18 @@ public class BFSShortestReach {
             }
         }
 
+        StringBuilder output = new StringBuilder();
         for (Integer i = 1; i <= mN; i++) {
             if (!i.equals(mS)) {
                 Integer dis = visitedMinDis.get(i);
                 if (dis == null) {
-                    System.out.print(-1 + " ");
+                    output.append(-1).append(" ");
                 } else {
-                    System.out.print(dis * 6 + " ");
+                    output.append(dis * 6).append(" ");
                 }
             }
         }
-        System.out.println();
+        LOGGER.log(DEBUG, output::toString);
     }
 
     private static void parseArguments(Scanner scanner) {

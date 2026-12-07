@@ -4,6 +4,8 @@ import java.util.LinkedList;
 import java.util.Objects;
 import java.util.Queue;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  *
  * AVL tree
@@ -17,6 +19,7 @@ import java.util.Queue;
  * https://en.wikipedia.org/wiki/Self-balancing_binary_search_tree
  */
 public class AVLTree {
+	private static final System.Logger LOGGER = System.getLogger(AVLTree.class.getName());
 
 	private BalancedTreeNode root;
 
@@ -184,21 +187,21 @@ public class AVLTree {
 
 		AVLTree tree = new AVLTree();
 
-		tree.insert(1);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(2);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(3);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(4);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(5);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(6);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(7);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(8);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(9);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(10);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(11);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(12);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(13);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(14);System.out.println(tree.root);System.out.println("______________________");
-		tree.insert(15);System.out.println(tree.root);System.out.println("______________________");
+		tree.insert(1);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(2);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(3);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(4);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(5);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(6);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(7);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(8);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(9);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(10);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(11);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(12);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(13);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(14);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
+		tree.insert(15);LOGGER.log(INFO, String.valueOf(tree.root));LOGGER.log(INFO, "______________________");
 
 //		System.out.println("Height of the tree: " + tree.root.height());
 

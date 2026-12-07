@@ -2,10 +2,14 @@ package com.codingchallanges.array.sort;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.youtube.com/watch?v=KF2j-9iSf4Q">MergeSort</a>
  */
 public class MergeSort {
+	private static final System.Logger LOGGER = System.getLogger(MergeSort.class.getName());
 
 	/*
 	 * Merge Sort is a Divide and Conquer algorithm
@@ -21,9 +25,9 @@ public class MergeSort {
 
 		int mid = (left + right) / 2;
 
-		mergeSort(array, left, mid);System.out.println("> " + Arrays.toString(array));
+		mergeSort(array, left, mid);LOGGER.log(DEBUG, () -> "> " + Arrays.toString(array));
 
-		mergeSort(array, mid+1, right);System.out.println("> " + Arrays.toString(array));
+		mergeSort(array, mid+1, right);LOGGER.log(DEBUG, () -> "> " + Arrays.toString(array));
 
 		merge(array, left, mid, mid+1, right);
 
@@ -59,11 +63,11 @@ public class MergeSort {
 //		int[] array = {38, 27, 43, 3, 9, 82, 10};
 		int[] array = {6, 5, 3, 1, 9, 8, 7, 2, 4};
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		mergeSort(array, 0, array.length - 1);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 
 	}
 

@@ -2,7 +2,10 @@ package com.codingchallanges.hashmap;
 
 import java.util.Scanner;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class MigratoryBirds {
+    private static final System.Logger LOGGER = System.getLogger(MigratoryBirds.class.getName());
 
     static int migratoryBirds(int n, int[] ar) {
         if (n == 0) {
@@ -32,6 +35,6 @@ public class MigratoryBirds {
             ar[ar_i] = in.nextInt();
         }
         int result = migratoryBirds(n, ar);
-        System.out.println(result);
+        LOGGER.log(INFO, String.valueOf(result));
     }
 }

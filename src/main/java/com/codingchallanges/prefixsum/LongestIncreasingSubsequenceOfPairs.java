@@ -5,6 +5,9 @@ import com.codingchallanges.array.Utility;
 import java.util.Arrays;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * CTCI 11.7 Longest Increasing Subsequence of Pairs
  *
@@ -13,6 +16,7 @@ import java.util.List;
  *
  */
 public class LongestIncreasingSubsequenceOfPairs {
+	private static final System.Logger LOGGER = System.getLogger(LongestIncreasingSubsequenceOfPairs.class.getName());
 
 	//This solution is different from given in the book
 	public static int[][] longestIncreasingSequence(int[][] array){
@@ -45,8 +49,8 @@ public class LongestIncreasingSubsequenceOfPairs {
 				longestIndex = i;
 			}
 		}
-		System.out.println(Arrays.toString(prefixDiff));
-		System.out.println(longestIndex);
+		LOGGER.log(DEBUG, () -> String.valueOf(Arrays.toString(prefixDiff)));
+		LOGGER.log(DEBUG, String.valueOf(longestIndex));
 		return list.subList(longestIndex - prefixDiff[longestIndex], longestIndex+1).toArray(new int[prefixDiff[longestIndex]][]);
 	}
 
@@ -56,7 +60,7 @@ public class LongestIncreasingSubsequenceOfPairs {
 //		int[][] array = {{5, 13}, {6, 14}, {6, 10}, {7,11}, {8, 16}};
 		int[][] array = {{65, 60}, {70, 150}, {56, 90}, {75,190}, {60, 95}, {68, 110}, {35, 65}, {40, 60}, {45, 63}};
 
-		System.out.println(Utility.printArray(longestIncreasingSequence(array)));
+		LOGGER.log(INFO, String.valueOf(Utility.printArray(longestIncreasingSequence(array))));
 
 	}
 

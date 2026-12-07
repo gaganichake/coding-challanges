@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * firstNotRepeatingCharacter
  *
@@ -25,6 +27,7 @@ import java.util.*;
  * Asked ask at Fidelity interview
  */
 public class FirstNotRepeatingCharacter {
+	private static final System.Logger LOGGER = System.getLogger(FirstNotRepeatingCharacter.class.getName());
 
 	// O(n x n)
 	private static char firstNotRepeatingCharacter(String s) {
@@ -86,9 +89,9 @@ public class FirstNotRepeatingCharacter {
 
 	public static void main(String[] args) {
 
-		System.out.println(firstNotRepeatingCharacterV2("abacabad"));
-		System.out.println(firstNotRepeatingCharacterV2("abacabaabacaba"));
-		System.out.println(firstNotRepeatingCharacterV2("fbfgblknefvmstbnsdpfgjyhnrxsm"));
+		LOGGER.log(INFO, String.valueOf(firstNotRepeatingCharacterV2("abacabad")));
+		LOGGER.log(INFO, String.valueOf(firstNotRepeatingCharacterV2("abacabaabacaba")));
+		LOGGER.log(INFO, String.valueOf(firstNotRepeatingCharacterV2("fbfgblknefvmstbnsdpfgjyhnrxsm")));
 	}
 
 }

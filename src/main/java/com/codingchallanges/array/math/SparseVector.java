@@ -3,6 +3,8 @@ package com.codingchallanges.array.math;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/dot-product-of-two-sparse-vectors/">dot-product-of-two-sparse-vectors</a>
  * <p>
@@ -13,6 +15,7 @@ import java.util.Map;
  * nums1.length == nums2.length
  */
 public class SparseVector {
+    private static final System.Logger LOGGER = System.getLogger(SparseVector.class.getName());
 
     Map<Integer, Integer> index_map = new HashMap<>();
 
@@ -39,14 +42,14 @@ public class SparseVector {
 		SparseVector v1 = new SparseVector(nums1);
 		SparseVector v2 = new SparseVector(nums2);
 
-		System.out.println(v1.dotProduct(v2));
+		LOGGER.log(INFO, String.valueOf(v1.dotProduct(v2)));
 
 		int[] nums3 = {0,1,0,0,0};
 		int[] nums4 = {0,0,0,0,2};
 		SparseVector v3 = new SparseVector(nums3);
 		SparseVector v4 = new SparseVector(nums4);
 
-		System.out.println(v3.dotProduct(v4));
+		LOGGER.log(INFO, String.valueOf(v3.dotProduct(v4)));
 
 	}
 }

@@ -1,4 +1,6 @@
 package com.codingchallanges.array.math;
+
+import static java.lang.System.Logger.Level.INFO;
 /**
  * adjacentElementsProduct
  * <p>
@@ -14,6 +16,7 @@ package com.codingchallanges.array.math;
  * 7 and 3 produce the largest product.
  */
 public class AdjacentElementsProduct {
+	private static final System.Logger LOGGER = System.getLogger(AdjacentElementsProduct.class.getName());
 
 	static int adjacentElementsProduct(int[] inputArray) {
 
@@ -29,6 +32,6 @@ public class AdjacentElementsProduct {
 
 	public static void main(String[] args) {
 
-		System.out.println(adjacentElementsProduct(new int[] {3, 6, -2, -5, 7, 3}));
+		LOGGER.log(INFO, String.valueOf(adjacentElementsProduct(new int[] {3, 6, -2, -5, 7, 3})));
 	}
 }

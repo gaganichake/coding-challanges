@@ -2,6 +2,8 @@ package com.codingchallanges.array.sort;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 11.2
  * <p>
@@ -9,6 +11,7 @@ import java.util.*;
  * Note: The strings in the result array do not need to be fully sorted.
  */
 public class SortByAnagramStrings {
+	private static final System.Logger LOGGER = System.getLogger(SortByAnagramStrings.class.getName());
 
 	// Time complexity:  O(n log(n))
 	// This algorithm performs sorting which is not a goal. We only need to group the anagrams.
@@ -67,7 +70,7 @@ public class SortByAnagramStrings {
 
 //		sortByAnagramStrings2(array);
 
-		System.out.print(Arrays.toString(array));
+		LOGGER.log(INFO, Arrays.toString(array));
 
 	}
 

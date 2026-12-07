@@ -1,5 +1,7 @@
 package com.codingchallanges.recursion.sequence;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * PolygonShapeArea
  * 
@@ -22,6 +24,7 @@ package com.codingchallanges.recursion.sequence;
  * One formula: shapeArea(n) = shapeArea(n - 1) + (n - 1) * 4
  */
 public class PolygonShapeArea {
+	private static final System.Logger LOGGER = System.getLogger(PolygonShapeArea.class.getName());
 
 	// Time Complexity: O(n); Space Complexity: O(n)
 	public static int shapeArea(int n) {
@@ -35,17 +38,17 @@ public class PolygonShapeArea {
 	
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		System.out.println(shapeArea(1));//1
-		System.out.println(shapeArea(2));//5
-		System.out.println(shapeArea(3));//13
-		System.out.println(shapeArea(4));
-		System.out.println(shapeArea(5));//41
-		System.out.println(shapeArea(100));//19801
-		System.out.println(shapeArea(7000));//97986001
-		System.out.println(shapeArea(8000));//127984001
-		System.out.println(shapeArea(9999));//199940005
-		System.out.println(shapeArea(9998));//199900013
-		System.out.println(shapeArea(8999));//161946005
+		LOGGER.log(INFO, String.valueOf(shapeArea(1)));//1
+		LOGGER.log(INFO, String.valueOf(shapeArea(2)));//5
+		LOGGER.log(INFO, String.valueOf(shapeArea(3)));//13
+		LOGGER.log(INFO, String.valueOf(shapeArea(4)));
+		LOGGER.log(INFO, String.valueOf(shapeArea(5)));//41
+		LOGGER.log(INFO, String.valueOf(shapeArea(100)));//19801
+		LOGGER.log(INFO, String.valueOf(shapeArea(7000)));//97986001
+		LOGGER.log(INFO, String.valueOf(shapeArea(8000)));//127984001
+		LOGGER.log(INFO, String.valueOf(shapeArea(9999)));//199940005
+		LOGGER.log(INFO, String.valueOf(shapeArea(9998)));//199900013
+		LOGGER.log(INFO, String.valueOf(shapeArea(8999)));//161946005
 
 	}
 

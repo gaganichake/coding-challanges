@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
 https://app.codesignal.com/interview-practice/question/rMe9ypPJkXgk3MHhZ/description
 
@@ -28,10 +30,11 @@ Here are all the possible sums:
 As you can see, there are 9 distinct sums that can be created from non-empty groupings of your coins.
  */
 public class PossibleSums {
+    private static final System.Logger LOGGER = System.getLogger(PossibleSums.class.getName());
 
     public static void main(String[] arg) {
 
-        System.out.println(solution(new int[]{10, 50, 100}, new int[]{1, 2, 1}));
+        LOGGER.log(INFO, String.valueOf(solution(new int[]{10, 50, 100}, new int[]{1, 2, 1})));
 
     }
 

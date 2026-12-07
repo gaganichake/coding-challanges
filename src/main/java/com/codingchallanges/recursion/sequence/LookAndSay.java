@@ -1,5 +1,8 @@
 package com.codingchallanges.recursion.sequence;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Look and Say
  * 
@@ -31,6 +34,7 @@ package com.codingchallanges.recursion.sequence;
  * where n is the length of input String
  */
 public class LookAndSay {
+	private static final System.Logger LOGGER = System.getLogger(LookAndSay.class.getName());
 
 	//Simply keep count of the previously visited numbers
 	public static String printLookAndSaySeq(String number) {
@@ -61,12 +65,12 @@ public class LookAndSay {
 
 		String result = "1";
 
-		System.out.println(result);
+		LOGGER.log(DEBUG, String.valueOf(result));
 
 		for (int i = 2; i <= level; i++) {
 
 			result = printLookAndSaySeq(result);
-			System.out.println(result);
+			LOGGER.log(DEBUG, String.valueOf(result));
 		}
 
 	}
@@ -74,7 +78,7 @@ public class LookAndSay {
 	public static void main(String[] args) {
 
 		// Print by input sequence directly
-		System.out.println(printLookAndSaySeq("21"));
+		LOGGER.log(INFO, String.valueOf(printLookAndSaySeq("21")));
 
 		// Print by level
 		printLevel(9);

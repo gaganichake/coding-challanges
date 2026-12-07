@@ -1,5 +1,8 @@
 package com.codingchallanges.tree.binarytree;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * digitTreeSum
  * 
@@ -37,6 +40,7 @@ package com.codingchallanges.tree.binarytree;
  * 
  */
 public class DigitTreeSum {
+	private static final System.Logger LOGGER = System.getLogger(DigitTreeSum.class.getName());
 
 	static long digitTreeSum(TreeNode<Integer> node) {
 
@@ -75,7 +79,7 @@ public class DigitTreeSum {
 	static long digitTreeSum(TreeNode<Integer> node, String number) {
 
 		if(node.left == null && node.right == null)  {
-			System.out.println("number = " + number);
+			LOGGER.log(DEBUG, () -> "number = " + number);
 			return Long.valueOf(number + node.value);
 		}
 
@@ -98,7 +102,7 @@ public class DigitTreeSum {
 		node2.right.left = new TreeNode<>(1);
 		node2.right.right = new TreeNode<>(3);
 
-		System.out.println("sum = " + digitTreeSum(node2));
+		LOGGER.log(INFO, "sum = " + digitTreeSum(node2));
 	}
 
 }

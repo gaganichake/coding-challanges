@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.backtracking;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  *
  * Given a string s, partition s such that every substring of the partition is a palindrome.
@@ -15,6 +17,7 @@ import java.util.List;
  * Compare with https://leetcode.com/problems/subsets/
  */
 public class PalindromePartitioning {
+	private static final System.Logger LOGGER = System.getLogger(PalindromePartitioning.class.getName());
 
 	public static List<List<String>> partitions(String str) {
 
@@ -59,7 +62,7 @@ public class PalindromePartitioning {
 
 	public static void main(String[] args) {
 
-		System.out.println(partitions("aab"));
+		LOGGER.log(INFO, String.valueOf(partitions("aab")));
 	}
 
 }

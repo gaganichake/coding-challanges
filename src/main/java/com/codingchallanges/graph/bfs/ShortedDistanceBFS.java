@@ -10,7 +10,11 @@ import java.util.Queue;
 
 import static com.codingchallanges.graph.Graph.EDGE_LENGTH;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class ShortedDistanceBFS {
+    private static final System.Logger LOGGER = System.getLogger(ShortedDistanceBFS.class.getName());
+
     /*
      * Find shorted distance to all other node from the give node.
      * Always use Breadth First Search for finding shorted path.
@@ -87,8 +91,8 @@ public class ShortedDistanceBFS {
 
         graph.addEdges(edges);
 
-        System.out.println(graph);
+        LOGGER.log(INFO, String.valueOf(graph));
 
-        System.out.println("Distance from Node " + startNode + ": " + shortedDistanceBFS(graph.getAllNodes(), startNode));
+        LOGGER.log(INFO, "Distance from Node " + startNode + ": " + shortedDistanceBFS(graph.getAllNodes(), startNode));
     }
 }

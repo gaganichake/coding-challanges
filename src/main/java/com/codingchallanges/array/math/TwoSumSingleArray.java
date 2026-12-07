@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/two-sum/">two-sum</a>
  * <p>
@@ -16,6 +18,7 @@ import java.util.Map;
  * Questions on Time complexity, improvements, revised Time complexity after improvement.
  */
 public class TwoSumSingleArray {
+	private static final System.Logger LOGGER = System.getLogger(TwoSumSingleArray.class.getName());
 
 	// Approach 1: Brute Force : O(n x n)
     public static int[] twoSum(int[] nums, int target) {
@@ -82,9 +85,9 @@ public class TwoSumSingleArray {
 		int[] arr = { 1, 5, 4, 5, 2 };
 
 
-		System.out.println(Arrays.toString(twoSum(arr, 10)));
-		System.out.println(Arrays.toString(twoSumTwoPass(arr, 10)));
-		System.out.println(Arrays.toString(twoSumOnePass(arr, 10)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(twoSum(arr, 10))));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(twoSumTwoPass(arr, 10))));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(twoSumOnePass(arr, 10))));
 	}
 
 }

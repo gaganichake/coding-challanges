@@ -2,6 +2,8 @@ package com.codingchallanges.designing;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 
 
 /*
@@ -24,6 +26,8 @@ import java.util.*;
  */
 
 class Loan implements Comparable<Loan> {
+	private static final System.Logger LOGGER = System.getLogger(Loan.class.getName());
+
 	double apr;
 	String lender;
 	boolean preApproved;
@@ -154,9 +158,8 @@ class Loan implements Comparable<Loan> {
 	public static void main(String[] args) {
 		for (List<Loan> page : getPages(loans, 3)) {
 			for (Loan loan : page) {
-				System.out.println(loan.toString());
+				LOGGER.log(INFO, String.valueOf(loan.toString()));
 			}
-			System.out.println();
 		}
 	}
 

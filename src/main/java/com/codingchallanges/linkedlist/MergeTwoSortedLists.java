@@ -1,9 +1,12 @@
 package com.codingchallanges.linkedlist;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/merge-two-sorted-lists/
  */
 public class MergeTwoSortedLists {
+    private static final System.Logger LOGGER = System.getLogger(MergeTwoSortedLists.class.getName());
 
     public static Node sortedMerge(Node l1, Node l2) {
 
@@ -40,10 +43,10 @@ public class MergeTwoSortedLists {
         l2.next = new Node(3);
         l2.next.next = new Node(4);
 
-        System.out.println(l1);
-        System.out.println(l2);
+        LOGGER.log(INFO, String.valueOf(l1));
+        LOGGER.log(INFO, String.valueOf(l2));
         Node result = sortedMerge(l1, l2);
-        System.out.println(result);
+        LOGGER.log(INFO, String.valueOf(result));
     }
 
     /**

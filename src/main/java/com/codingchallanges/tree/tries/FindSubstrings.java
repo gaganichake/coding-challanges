@@ -4,7 +4,11 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 public class FindSubstrings {
+    private static final System.Logger LOGGER = System.getLogger(FindSubstrings.class.getName());
 
     // This is not an expected solution. Time complexity is O(n * n)
     // Expected to utilize Tree data structure to solve the problem
@@ -17,7 +21,7 @@ public class FindSubstrings {
         // Arrays.sort(parts, (o1, o2) -> (o1.length() > o2.length() ? -1 : o1.length() < o2.length() ? 1 : 0));
         Arrays.sort(parts, Comparator.comparingInt(s -> -s.length()));
 
-        System.out.println("Sorted parts: " + Arrays.asList(parts));
+        LOGGER.log(DEBUG, () -> "Sorted parts: " + Arrays.asList(parts));
 
         for(int i = 0; i < words.length; i++) {
 
@@ -38,7 +42,7 @@ public class FindSubstrings {
                     }
 
                     lastPartLength = part.length();
-                    System.out.println("SmallestIndexOfPart: " + smallestIndexOfPart + ", part: " + part + ", word =" + words[i]);
+                    LOGGER.log(DEBUG, "SmallestIndexOfPart: " + smallestIndexOfPart + ", part: " + part + ", word =" + words[i]);
                 }
             }
         }
@@ -104,10 +108,10 @@ public class FindSubstrings {
     public static void main(String[] args) {
         String[] words = {"Apple", "Melon", "Orange", "Watermelon"};
         String[] parts = {"a", "mel", "lon", "el", "An"};
-        System.out.println(Arrays.stream(solution(words, parts)).collect(Collectors.toList()));
+        LOGGER.log(INFO, String.valueOf(Arrays.stream(solution(words, parts)).collect(Collectors.toList())));
 
         words = new String[] {"neuroses", "myopic", "sufficient", "televise", "coccidiosis", "gules", "during", "construe", "establish", "ethyl"};
         parts = new String[] {"aaaaa", "Aaaa", "E", "z", "Zzzzz", "a", "mel", "lon", "el", "An", "ise", "d", "g", "wnoVV", "i", "IUMc", "P", "KQ", "QfRz", "Xyj", "yiHS"};
-        System.out.println(Arrays.stream(solution(words, parts)).collect(Collectors.toList()));
+        LOGGER.log(INFO, String.valueOf(Arrays.stream(solution(words, parts)).collect(Collectors.toList())));
     }
 }

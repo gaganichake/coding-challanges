@@ -4,6 +4,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
+
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
 /*
 You are given a list of n integers and an arbitrary integer target value target.
 Your task involves finding a pair of integers in the array whose sum equals the value of target.
@@ -17,6 +20,7 @@ because the sum of these numbers equals 9. [4, 5] is also a valid pair, but it a
  Also check QuadSumFinder.java for a similar problem with 4 numbers instead of 2.
  */
 public class DuoSumFinder {
+    private static final System.Logger LOGGER = System.getLogger(DuoSumFinder.class.getName());
 
     public int[] solution(int[] arr, int target) {
 
@@ -29,14 +33,14 @@ public class DuoSumFinder {
 
         SortedMap<Integer, int[]> sortedMap = new TreeMap<>();;
 
-        System.out.println("Samples:");
+        LOGGER.log(DEBUG, () -> "Samples:");
         for(int i = 0; i < arr.length; i++){
 
             complement = target - arr[i];
 
             if (map.containsKey(complement) && map.get(complement) > i){
 
-                System.out.println("[" + arr[i] + ", " + complement + "]");
+                LOGGER.log(DEBUG, "[" + arr[i] + ", " + complement + "]");
 
                 // Using index of the second element (right) as sort key (default ascending)
                 sortedMap.put(map.get(complement), new int[] {arr[i], complement});
@@ -73,7 +77,7 @@ public class DuoSumFinder {
 
         int[] result = finder.solution(arr, target);
 
-        System.out.println("result = " + (result.length == 0 ? "[]" : "[" + result[0] + ", " + result[1] + "]"));
+        LOGGER.log(INFO, "result = " + (result.length == 0 ? "[]" : "[" + result[0] + ", " + result[1] + "]"));
      }
 
 }

@@ -2,6 +2,8 @@ package com.codingchallanges.linkedlist;
 
 import java.util.Objects;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * CTCI 2.7
  *
@@ -21,7 +23,7 @@ import java.util.Objects;
  * For l = [1, 2, 2, 3], the output should be solution(l) = false.
  */
 public class IsListPalindrome {
-
+	private static final System.Logger LOGGER = System.getLogger(IsListPalindrome.class.getName());
 
 	/*
 	 * Approach 1: Reverse and Compare
@@ -99,7 +101,7 @@ public class IsListPalindrome {
 		ListNode<Integer> node = new ListNode<>(0);
 		node.next = new ListNode<>(1);
 		node.next.next = new ListNode<>(0);
-		System.out.println(isListPalindrome(node));
+		LOGGER.log(INFO, String.valueOf(isListPalindrome(node)));
 
 		ListNode<Integer> node1 = new ListNode<>(0);
 		node1.next = new ListNode<>(1);
@@ -107,14 +109,14 @@ public class IsListPalindrome {
 		node1.next.next.next = new ListNode<>(2);
 		node1.next.next.next.next = new ListNode<>(1);
 		node1.next.next.next.next.next = new ListNode<>(0);
-		System.out.println(isListPalindrome(node1));
+		LOGGER.log(INFO, String.valueOf(isListPalindrome(node1)));
 
 		ListNode<Integer> node2 = new ListNode<>(10);
 		node2.next = new ListNode<>(11);
 		node2.next.next = new ListNode<>(12);
 		node2.next.next.next = new ListNode<>(11);
 		node2.next.next.next.next = new ListNode<>(10);
-		System.out.println(isListPalindrome(node2));
+		LOGGER.log(INFO, String.valueOf(isListPalindrome(node2)));
 
 		ListNode<Integer> node3 = new ListNode<>(11);
 		node3.next = new ListNode<>(22);
@@ -122,7 +124,7 @@ public class IsListPalindrome {
 		node3.next.next.next = new ListNode<>(33);
 		node3.next.next.next.next = new ListNode<>(11);
 
-		System.out.println(isListPalindrome(node3));
+		LOGGER.log(INFO, String.valueOf(isListPalindrome(node3)));
 
 	}
 

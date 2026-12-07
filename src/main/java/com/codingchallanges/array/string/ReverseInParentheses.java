@@ -1,4 +1,6 @@
 package com.codingchallanges.array.string;
+
+import static java.lang.System.Logger.Level.INFO;
 /**
  * reverseInParentheses
  * <p>
@@ -20,6 +22,7 @@ package com.codingchallanges.array.string;
  */
 
 public class ReverseInParentheses {
+	private static final System.Logger LOGGER = System.getLogger(ReverseInParentheses.class.getName());
 
 	private static String reverseInParentheses(String inputString) {
 
@@ -67,10 +70,10 @@ public class ReverseInParentheses {
 
 	public static void main(String[] args) {
 
-		System.out.println("Output: " + reverseInParentheses2("(bar)")); // Output: "rab"
-		System.out.println("Output: " + reverseInParentheses2("foo(bar)baz")); // Output: "foorabbaz"
-		System.out.println("Output: " + reverseInParentheses2("foo(bar)baz(blim)")); // Output: "foorabbazmilb"
-		System.out.println("Output: " + reverseInParentheses2("foo(bar(baz))blim")); // Output: "foobazrabblim"
+		LOGGER.log(INFO, "Output: " + reverseInParentheses2("(bar)")); // Output: "rab"
+		LOGGER.log(INFO, "Output: " + reverseInParentheses2("foo(bar)baz")); // Output: "foorabbaz"
+		LOGGER.log(INFO, "Output: " + reverseInParentheses2("foo(bar)baz(blim)")); // Output: "foorabbazmilb"
+		LOGGER.log(INFO, "Output: " + reverseInParentheses2("foo(bar(baz))blim")); // Output: "foobazrabblim"
 
 	}
 

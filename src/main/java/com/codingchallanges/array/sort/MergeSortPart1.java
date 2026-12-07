@@ -2,10 +2,13 @@ package com.codingchallanges.array.sort;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Merge Sort Part 1
  */
 public class MergeSortPart1 {
+	private static final System.Logger LOGGER = System.getLogger(MergeSortPart1.class.getName());
 
 	// Time complexity O(n)
 	public static int[] mergeTwoSortedArrays(int[] a, int[] b) {
@@ -41,7 +44,7 @@ public class MergeSortPart1 {
 		int[] a = {1, 2, 6, 9, 10};
 		int[] b = {2, 3, 5, 7, 8, 10, 11};
 
-		System.out.println(Arrays.toString(mergeTwoSortedArrays(a, b)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(mergeTwoSortedArrays(a, b))));
 
 	}
 

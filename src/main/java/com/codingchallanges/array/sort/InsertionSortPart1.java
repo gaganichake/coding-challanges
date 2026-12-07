@@ -4,6 +4,9 @@ import com.codingchallanges.array.Utility;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/insertionsort1/problem">insertionsort1</a>
  * <p>
@@ -13,6 +16,7 @@ import java.util.Arrays;
  * [1, 2, 4, 5, 3]
  */
 public class InsertionSortPart1 {
+	private static final System.Logger LOGGER = System.getLogger(InsertionSortPart1.class.getName());
 
 	/*
 	 * Time complexity: O(n)
@@ -28,7 +32,7 @@ public class InsertionSortPart1 {
 
 			if (arr[lowerIndex] > unsortedElement) {
 				arr[currentIndex] = arr[lowerIndex];
-				System.out.println("> Shifting "+arr[lowerIndex]+" : " + Arrays.toString(arr));
+				LOGGER.log(DEBUG, "> Shifting "+arr[lowerIndex]+" : " + Arrays.toString(arr));
 			} else {
 				break;
 			}
@@ -37,7 +41,7 @@ public class InsertionSortPart1 {
 
 		// Inserting right to left
 		arr[currentIndex] = unsortedElement;
-		System.out.println("< Inserting "+unsortedElement+" : " + Arrays.toString(arr));
+		LOGGER.log(DEBUG, () -> "< Inserting "+unsortedElement+" : " + Arrays.toString(arr));
 	}
 
 	/*
@@ -55,7 +59,7 @@ public class InsertionSortPart1 {
 				break;
 			}
 
-			System.out.println("Sorting: " + Arrays.toString(arr));
+			LOGGER.log(DEBUG, () -> "Sorting: " + Arrays.toString(arr));
 		}
 	}
 
@@ -66,11 +70,11 @@ public class InsertionSortPart1 {
 //		int[] array = { 5, 3 };
 //		int[] array = { 3 };
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		insertionSortPart1Version2(array, array.length);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 	}
 
 }

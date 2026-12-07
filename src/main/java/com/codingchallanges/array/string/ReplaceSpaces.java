@@ -1,5 +1,7 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 1.4
  * <p>
@@ -8,6 +10,7 @@ package com.codingchallanges.array.string;
  * and that you are given the "true" length of the string.
  */
 public class ReplaceSpaces {
+	private static final System.Logger LOGGER = System.getLogger(ReplaceSpaces.class.getName());
 
 	public static String replaceSpaces(String s) {
 		
@@ -83,7 +86,7 @@ public class ReplaceSpaces {
 	
 	public static void main(String[] args) {
 
-		System.out.println(replaceSpaces(" This is a nice day          ")); // Output: %20This%20is%20a%20nice%20day
+		LOGGER.log(INFO, String.valueOf(replaceSpaces(" This is a nice day          "))); // Output: %20This%20is%20a%20nice%20day
 //		System.out.println(replaceSpaces("     This is a nice day      ", 18)); //work on this
 	}
 

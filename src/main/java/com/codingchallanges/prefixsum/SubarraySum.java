@@ -3,6 +3,9 @@ package com.codingchallanges.prefixsum;
 import java.util.Arrays;
 import java.util.HashMap;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/subarray-sum-equals-k/">subarray-sum-equals-k</a>
  * <p>
@@ -13,6 +16,7 @@ import java.util.HashMap;
  * Also see TwoSumSingleArray
  */
 public class SubarraySum {
+	private static final System.Logger LOGGER = System.getLogger(SubarraySum.class.getName());
 
 	/*
 	 * Brute force approach
@@ -62,7 +66,7 @@ public class SubarraySum {
 
             map.put(sum, map.getOrDefault(sum, 0) + 1);
         }
-        System.out.println("map = " + map);
+        LOGGER.log(DEBUG, () -> "map = " + map);
         return count;
     }
 
@@ -90,7 +94,7 @@ public class SubarraySum {
 	    	// Add current prefix sum to counter
 	    	counter.put(prefixSum[i+1], counter.getOrDefault(prefixSum[i+1], 0) + 1);
 		}
-        System.out.println("prefixSum = " + Arrays.toString(prefixSum));
+        LOGGER.log(DEBUG, () -> "prefixSum = " + Arrays.toString(prefixSum));
 
 
         return count;
@@ -113,9 +117,9 @@ public class SubarraySum {
 //		int[] nums = {0,0,0,0,0,0,0,0,0,0};
 //		int k = 0;
 
-		System.out.println("count = " + subarraySum(nums, k));
-		System.out.println("count = " + subarraySum2(nums, k));
-		System.out.println("count = " + subarraySum3(nums, k));
+		LOGGER.log(INFO, "count = " + subarraySum(nums, k));
+		LOGGER.log(INFO, "count = " + subarraySum2(nums, k));
+		LOGGER.log(INFO, "count = " + subarraySum3(nums, k));
 	}
 
 }

@@ -3,6 +3,8 @@ package com.codingchallanges.graph.bfs;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Uber remote technical interview Sep/16/2021
  *
@@ -23,6 +25,7 @@ import java.util.stream.Collectors;
  */
 
 public class BusHops {
+	private static final System.Logger LOGGER = System.getLogger(BusHops.class.getName());
 
 	// Breadth first search
 	private static int getHops(int[][] routes, int source, int destination) {
@@ -102,9 +105,9 @@ public class BusHops {
 		int source = 1;
         int[][] routes = {{1, 2, 7}, {3, 6, 7}, {4, 5}};
 
-        System.out.println(getHops(routes, source, 7));
-        System.out.println(getHops(routes, source, 6));
-        System.out.println(getHops(routes, source, 4));
+        LOGGER.log(INFO, String.valueOf(getHops(routes, source, 7)));
+        LOGGER.log(INFO, String.valueOf(getHops(routes, source, 6)));
+        LOGGER.log(INFO, String.valueOf(getHops(routes, source, 4)));
     }
 
 }

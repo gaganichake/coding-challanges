@@ -3,11 +3,14 @@ package com.codingchallanges.tree.tries;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://en.wikipedia.org/wiki/Trie
  * 
  */
 public class Tries {
+	private static final System.Logger LOGGER = System.getLogger(Tries.class.getName());
 
 	Map<Character, Tries> children = new HashMap<>();
 
@@ -99,12 +102,12 @@ public class Tries {
 		node.add("edward");
 		node.add("edwina");
 
-		System.out.println("Find ed: " + node.search("ed"));//Prefix searched are invalid
-		System.out.println("Find eddie: " + node.search("eddie"));
-		System.out.println("Find edward: " + node.search("edward"));
-		System.out.println("Find edwina: " + node.search("edwina"));
-		System.out.println("Find edzz: " + node.search("edzz"));
-		System.out.println("Find : " + node.search(""));
+		LOGGER.log(INFO, "Find ed: " + node.search("ed"));//Prefix searched are invalid
+		LOGGER.log(INFO, "Find eddie: " + node.search("eddie"));
+		LOGGER.log(INFO, "Find edward: " + node.search("edward"));
+		LOGGER.log(INFO, "Find edwina: " + node.search("edwina"));
+		LOGGER.log(INFO, "Find edzz: " + node.search("edzz"));
+		LOGGER.log(INFO, "Find : " + node.search(""));
 	}
 
 }

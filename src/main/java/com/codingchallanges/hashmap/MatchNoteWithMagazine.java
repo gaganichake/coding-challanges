@@ -3,6 +3,8 @@ package com.codingchallanges.hashmap;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * A ransom note can be formed by cutting words out of a magazine to form a new sentence.
  * How would you figure out if a ransom note (represented as string) can be formed from
@@ -12,6 +14,7 @@ import java.util.Map;
  * from the magazine, it can not be reused.
  */
 public class MatchNoteWithMagazine {
+	private static final System.Logger LOGGER = System.getLogger(MatchNoteWithMagazine.class.getName());
 
 	public static boolean matchNoteWithMagazine(String note, String magazine) {
 
@@ -48,7 +51,7 @@ public class MatchNoteWithMagazine {
 		String magazine = "This is the magazine from a famous speech where the sentence was taken from that speech";
 		String note = "This sentence was taken from the magazine";
 
-		System.out.println(matchNoteWithMagazine(note, magazine));
+		LOGGER.log(INFO, String.valueOf(matchNoteWithMagazine(note, magazine)));
 
 	}
 

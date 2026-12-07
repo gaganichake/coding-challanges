@@ -1,5 +1,7 @@
 package com.codingchallanges.linkedlist;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * addTwoHugeNumbers
  *
@@ -21,6 +23,7 @@ package com.codingchallanges.linkedlist;
  * Explanation: 12300040005 + 10001000100 = 22301040105.
  */
 public class AddTwoHugeNumbers {
+	private static final System.Logger LOGGER = System.getLogger(AddTwoHugeNumbers.class.getName());
 
 	// Singly-linked lists are already defined with this interface:
 	static class ListNode<T> {
@@ -89,7 +92,7 @@ public class AddTwoHugeNumbers {
 		ListNode<Integer> b = new ListNode<>(1);
 		b.next = new ListNode<>(8001);
 
-		System.out.println(addTwoHugeNumbers(a, b));
+		LOGGER.log(INFO, String.valueOf(addTwoHugeNumbers(a, b)));
 
 	}
 

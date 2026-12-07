@@ -1,6 +1,9 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class ModOfABigNumber {
+	private static final System.Logger LOGGER = System.getLogger(ModOfABigNumber.class.getName());
 
 	public static int modNum(long num, int m) {
 
@@ -39,11 +42,11 @@ public class ModOfABigNumber {
 		int m = 10;
 		String numStr = "12316767678678";
 
-        System.out.println(modStr(numStr, m));
+        LOGGER.log(INFO, String.valueOf(modStr(numStr, m)));
 
         long num = 12316767678678L;
 
-        System.out.println(modNum(num, m));
+        LOGGER.log(INFO, String.valueOf(modNum(num, m)));
 	}
 
 }

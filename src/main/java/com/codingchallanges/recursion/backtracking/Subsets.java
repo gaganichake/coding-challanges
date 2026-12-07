@@ -3,6 +3,9 @@ package com.codingchallanges.recursion.backtracking;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/subsets/
  * https://leetcode.com/problems/permutations/discuss/18239/A-general-approach-to-backtracking-questions-in-Java-(Subsets-Permutations-Combination-Sum-Palindrome-Partioning)
@@ -14,6 +17,7 @@ import java.util.List;
  * Compare with https://leetcode.com/problems/permutations/
  */
 public class Subsets {
+	private static final System.Logger LOGGER = System.getLogger(Subsets.class.getName());
 
 	public static List<List<Integer>> subsets(int[] nums) {
 
@@ -30,7 +34,7 @@ public class Subsets {
 
 		// Add a copy of newSubset to the output list. At the very first call newSubset would be just empty - [].
 		output.add(new ArrayList<>(newSubset));
-		System.out.println("newSubset: " + newSubset);
+		LOGGER.log(DEBUG, () -> "newSubset: " + newSubset);
 
 		for (int i = start; i < nums.length; i++) {
 
@@ -51,7 +55,7 @@ public class Subsets {
 
 		int[] nums = {1, 2, 3, 4};
 
-		System.out.println(subsets(nums));
+		LOGGER.log(INFO, String.valueOf(subsets(nums)));
 	}
 
 }

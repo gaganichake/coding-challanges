@@ -1,5 +1,8 @@
 package com.codingchallanges.bitmanipulation;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.youtube.com/watch?v=eXWjCgbL01U
  * 
@@ -8,13 +11,14 @@ package com.codingchallanges.bitmanipulation;
  * Bit Manipulation reduces Space complexity
  */
 public class LonleyInteger {
+	private static final System.Logger LOGGER = System.getLogger(LonleyInteger.class.getName());
 
 	public static int lonleyInteger(int[] array) {
 		
 		int result = 0;
 		for(int value :  array) {
 			result = result ^ value;
-			System.out.println(result);
+			LOGGER.log(DEBUG, String.valueOf(result));
 		}
 		return result;
 	}
@@ -23,7 +27,7 @@ public class LonleyInteger {
 		
 		int[] array = {9, 1, 2, 3, 2, 9, 1, 7, 7};
 		
-		System.out.println("A Lonley Integer nubmer is "+ lonleyInteger(array));
+		LOGGER.log(INFO, "A Lonley Integer nubmer is "+ lonleyInteger(array));
 
 	}
 }

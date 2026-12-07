@@ -2,6 +2,8 @@ package com.codingchallanges.array.binarysearch;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Find a given element:
  * CTCI 11.3 Given a sorted array of n integers that has been rotated an unknown number of
@@ -14,6 +16,7 @@ import java.util.Arrays;
  * You may assume that the array has all unique elements.
  */
 public class BinarySearchRotatedArray {
+	private static final System.Logger LOGGER = System.getLogger(BinarySearchRotatedArray.class.getName());
 
 	private static int findMinLinearSearch(int[] arr) {
 
@@ -123,13 +126,13 @@ public class BinarySearchRotatedArray {
 //		int[] array = {1, 2 };
 		int[] array = {5, 6, 7, 1, 2, 3, 4};
 
-		System.out.println("Minimum element: " + findMinLinearSearch(array));
+		LOGGER.log(INFO, "Minimum element: " + findMinLinearSearch(array));
 
-		System.out.println("Minimum element: " + findMinRecursion(array));
+		LOGGER.log(INFO, "Minimum element: " + findMinRecursion(array));
 
-		System.out.println("Element was found at position: " + findElementUsingMin(array, 2));
+		LOGGER.log(INFO, "Element was found at position: " + findElementUsingMin(array, 2));
 
-		System.out.println("Element was found at position:" + findElement(array, 2));
+		LOGGER.log(INFO, "Element was found at position:" + findElement(array, 2));
 	}
 
 }

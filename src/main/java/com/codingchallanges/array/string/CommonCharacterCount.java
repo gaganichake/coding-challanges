@@ -3,7 +3,10 @@ package com.codingchallanges.array.string;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class CommonCharacterCount {
+    private static final System.Logger LOGGER = System.getLogger(CommonCharacterCount.class.getName());
 
     static int getCommonCharacterCount(String s1, String s2) {
 
@@ -35,8 +38,8 @@ public class CommonCharacterCount {
 
     public static void main(String[] args) {
 
-        System.out.println(getCommonCharacterCount("You need to do more practice",
-                "Practice makes you perfect"));
+        LOGGER.log(INFO, String.valueOf(getCommonCharacterCount("You need to do more practice",
+                "Practice makes you perfect")));
 
     }
 }

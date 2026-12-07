@@ -3,6 +3,8 @@ package com.codingchallanges.tree.binarytree;
 import java.util.LinkedList;
 import java.util.Queue;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * findProfession
  * 
@@ -24,8 +26,8 @@ import java.util.Queue;
  * findProfession(level, pos) = "Doctor"
  */
 public class FindProfession {
+	private static final System.Logger LOGGER = System.getLogger(FindProfession.class.getName());
 
-	
 	//Best solution
 	//Credit: https://github.com/edyluisrey/Codefights-Algorithms
 	public static String findProfession(int level, int pos) {
@@ -173,32 +175,32 @@ public class FindProfession {
 
 	public static void main(String[] args) {
 
-		System.out.println(findProfessionBFS(4,1) + " "  
+		LOGGER.log(INFO, String.valueOf(findProfessionBFS(4,1) + " "  
 				+ findProfessionBFS(4,2) + " "  
 				+ findProfessionBFS(4,3) + " "  
 				+ findProfessionBFS(4,4) + " "  
 				+ findProfessionBFS(4,5) + " "
 				+ findProfessionBFS(4,6) + " "
 				+ findProfessionBFS(4,7) + " "
-				+ findProfessionBFS(4,8));
+				+ findProfessionBFS(4,8)));
 		
-		System.out.println(findProfessionDFS(4,1) + " "  
+		LOGGER.log(INFO, String.valueOf(findProfessionDFS(4,1) + " "  
 				+ findProfessionDFS(4,2) + " "  
 				+ findProfessionDFS(4,3) + " "  
 				+ findProfessionDFS(4,4) + " "  
 				+ findProfessionDFS(4,5) + " " 
 				+ findProfessionDFS(4,6) + " "  
 				+ findProfessionDFS(4,7) + " "  
-				+ findProfessionDFS(4,8));
+				+ findProfessionDFS(4,8)));
 		
-		System.out.println(findProfession(4,1) + " "  
+		LOGGER.log(INFO, String.valueOf(findProfession(4,1) + " "  
 				+ findProfession(4,2) + " "  
 				+ findProfession(4,3) + " "  
 				+ findProfession(4,4) + " "  
 				+ findProfession(4,5) + " " 
 				+ findProfession(4,6) + " "  
 				+ findProfession(4,7) + " "  
-				+ findProfession(4,8));
+				+ findProfession(4,8)));
 	}
 
 }

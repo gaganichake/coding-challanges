@@ -2,7 +2,10 @@ package com.codingchallanges.tree.binarytree;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class TraversalLevelOrder<T>{
+    private static final System.Logger LOGGER = System.getLogger(TraversalLevelOrder.class.getName());
 
     /*
      * Breadth First Search
@@ -86,15 +89,18 @@ public class TraversalLevelOrder<T>{
         Map<T, Integer> level = new HashMap<>();
         updateLevel(level, root, root);
 
+        StringBuilder line = new StringBuilder();
+
         while (!queue.isEmpty()) {
 
             TreeNode<T> node = queue.poll();
 
             if (level.get(node.value) > currentLevel) {
-                System.out.println();// Line break
+                LOGGER.log(DEBUG, line::toString);// Line break
+                line.setLength(0);
                 currentLevel = level.get(node.value);
             }
-            System.out.print(" " + node.value);// A node should be processed only from the Queue
+            line.append(" ").append(node.value);// A node should be processed only from the Queue
 
             if (node.left != null) {
                 queue.add(node.left);
@@ -106,6 +112,7 @@ public class TraversalLevelOrder<T>{
                 updateLevel(level, node, node.right);
             }
         }
+        LOGGER.log(DEBUG, line::toString);
     }
 
     private void updateLevel(Map<T, Integer> level, TreeNode<T> parentNode, TreeNode<T> childNode){

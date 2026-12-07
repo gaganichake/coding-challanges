@@ -3,6 +3,8 @@ package com.codingchallanges.designing;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Credit Karma - Coding challenge 3
  * Nov 17, 2021
@@ -53,6 +55,7 @@ import java.util.List;
  * expect(robot.bearing).toEqual('south');
  */
 public class Robot {
+	private static final System.Logger LOGGER = System.getLogger(Robot.class.getName());
 
 	public enum Directions {
 
@@ -213,12 +216,12 @@ public class Robot {
 		robot.turnLeft();
 		robot.advance(1);
 		List<String> instructions = robot.instructions("LRAAL");
-		System.out.println(instructions);
+		LOGGER.log(INFO, String.valueOf(instructions));
 
 		robot.evaluate("LRAAL");
 
-		System.out.println(robot.bearing);
-		System.out.println(robot.x);
+		LOGGER.log(INFO, String.valueOf(robot.bearing));
+		LOGGER.log(INFO, String.valueOf(robot.x));
 
 	}
 

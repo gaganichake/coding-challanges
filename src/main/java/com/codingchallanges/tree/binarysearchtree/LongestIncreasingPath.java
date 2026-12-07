@@ -2,6 +2,8 @@ package com.codingchallanges.tree.binarysearchtree;
 
 import java.util.LinkedList;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 /*
 
 Facebook Coding interview
@@ -20,7 +22,7 @@ October 23, 2020
 My thoughts: this problem is slightly different from the regular once where the longest path is calculated from the root node.
  */
 public class LongestIncreasingPath<T> {
-
+    private static final System.Logger LOGGER = System.getLogger(LongestIncreasingPath.class.getName());
 
     public static void main(String[] arg) {
 
@@ -40,7 +42,7 @@ public class LongestIncreasingPath<T> {
 //        inorderTraversal(nodes, 0, nodes.length-1, longestPath);
 //        postorderTraversal(nodes, 0, nodes.length-1, longestPath, true);
 
-        System.out.println("longestPath = " + longestPath);
+        LOGGER.log(DEBUG, () -> "longestPath = " + longestPath);
     }
 
     static LinkedList<Integer> longestPath = new LinkedList<>();
@@ -104,10 +106,10 @@ public class LongestIncreasingPath<T> {
         // Is this a leaf node?
         if(left == right) {
 
-            System.out.println("leafNode = " + leafNode);
+            LOGGER.log(DEBUG, () -> "leafNode = " + leafNode);
             if(!leafNode.isEmpty() &&  root > leafNode.getLast())
                 path.remove(leafNode.getLast());
-            System.out.println("path = " + path);
+            LOGGER.log(DEBUG, () -> "path = " + path);
             leafNode.add(root);
         }
 
@@ -143,7 +145,7 @@ public class LongestIncreasingPath<T> {
         }
 
         path.add(root);
-        System.out.println("path = " + path);
+        LOGGER.log(DEBUG, () -> "path = " + path);
 
     }
 

@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedList;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * MergeIntervals
  * <p>
@@ -17,6 +19,7 @@ import java.util.LinkedList;
  * Also check MaxRAMUtilization
  */
 public class MergeIntervals {
+	private static final System.Logger LOGGER = System.getLogger(MergeIntervals.class.getName());
 
 	private static class IntervalsComparator implements Comparator<int[]> {
 
@@ -80,7 +83,7 @@ public class MergeIntervals {
 		int[][] output = merge(intervals);
 
 		for (int[] a : output) {
-			System.out.println(Arrays.toString(a));
+			LOGGER.log(INFO, String.valueOf(Arrays.toString(a)));
 		}
 	}
 }

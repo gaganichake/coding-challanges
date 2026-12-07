@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.lang.System.Logger.Level.INFO;
 /**
  * Task Statement
  * • Array with at most 1000 elements
@@ -27,6 +29,7 @@ import java.util.List;
  *  hold the l and r values respectively for each query.
  */
 public class RangMinimumQuery {
+    private static final System.Logger LOGGER = System.getLogger(RangMinimumQuery.class.getName());
 
     public static List<Integer> rangMinimumQuery(int[] arr, List<Integer> Ls, List<Integer> Rs) {
         int n = arr.length;
@@ -64,7 +67,7 @@ public class RangMinimumQuery {
         List<Integer> result = rangMinimumQuery(arr, Ls, Rs);
 
         for (int val : result) {
-            System.out.println(val);
+            LOGGER.log(INFO, String.valueOf(val));
         }
     }
 }

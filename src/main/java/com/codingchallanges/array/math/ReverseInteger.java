@@ -1,5 +1,8 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/reverse-integer/">reverse-integer</a>
  * <p>
@@ -8,23 +11,23 @@ package com.codingchallanges.array.math;
  * range [-231, 231 - 1], then return 0
  */
 public class ReverseInteger {
+	private static final System.Logger LOGGER = System.getLogger(ReverseInteger.class.getName());
 
-	   static public int reverse(int x) {
+	public static int reverse(int x) {
+
+		LOGGER.log(DEBUG, "Input = " + x);
 
 		   int rev = 0;
 
 		   while(x != 0) {
 
-			   System.out.println(rev * 10 + " | " + x % 10);
-
 			   if(rev * 10L > Integer.MAX_VALUE) {
-				   return 0;
+				   throw new IllegalArgumentException("Overflow");
 			   }
 
+			   LOGGER.log(DEBUG, String.valueOf(x / 10 + " | " + x % 10 + " | " + rev * 10));
 			   rev = rev * 10 + x % 10;
 			   x = x / 10;
-
-			   System.out.println("rev = " + rev + " | " + "x = " + x + "\n");
 		   }
 
 		   return rev;
@@ -32,9 +35,8 @@ public class ReverseInteger {
 
 	public static void main(String[] args) {
 
-		System.out.println(reverse(-123456));
-		//System.out.println(reverse(1534236469));
-		//System.out.println(964632435 * 10L);
+		LOGGER.log(INFO, "Output = " + reverse(-123456));
+		LOGGER.log(INFO, "Output = " + reverse(1534236469));
 	}
 
 }

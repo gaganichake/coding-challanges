@@ -1,5 +1,7 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/read-n-characters-given-read4-ii-call-multiple-times/">read-n-characters-given-read4-ii-call-multiple-times</a>
  * <p>
@@ -13,6 +15,7 @@ package com.codingchallanges.array.math;
  *     int read4(char[] buf4);
  */
 public class ReaderMultiple extends Reader4{
+    private static final System.Logger LOGGER = System.getLogger(ReaderMultiple.class.getName());
 
     char[] buf4 = new char[4];
     int readSize = 0;
@@ -50,11 +53,11 @@ public class ReaderMultiple extends Reader4{
 	public static void main(String[] args) {
 
 		ReaderMultiple reader = new ReaderMultiple();
-		System.out.println(reader.read(new char[999999], 0));
-		System.out.println(reader.read(new char[999999], 4));
-		System.out.println(reader.read(new char[999999], 5));
-		System.out.println(reader.read(new char[999999], 25));
-		System.out.println(reader.read(new char[999999], 30));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 0)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 4)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 5)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 25)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 30)));
 
 	}
 }

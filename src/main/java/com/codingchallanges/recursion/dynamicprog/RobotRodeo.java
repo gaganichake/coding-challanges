@@ -3,10 +3,13 @@ package com.codingchallanges.recursion.dynamicprog;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/robot-bounded-in-circle/
  */
 public class RobotRodeo {
+	private static final System.Logger LOGGER = System.getLogger(RobotRodeo.class.getName());
 
 	public static List<String> isCircularMove(List<String> commands){
 	
@@ -102,6 +105,6 @@ public class RobotRodeo {
 		commands.add("GLGLGLGLGRG");//YES
 		commands.add("GRGRGRGRGLG");//YES
 		
-		System.out.println(isCircularMove(commands));
+		LOGGER.log(INFO, String.valueOf(isCircularMove(commands)));
 	}
 }

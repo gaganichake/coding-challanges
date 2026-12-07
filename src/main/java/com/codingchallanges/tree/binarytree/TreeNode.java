@@ -5,10 +5,13 @@ import com.codingchallanges.tree.binarysearchtree.IsBinarySearchTree;
 import java.util.List;
 import java.util.function.BiFunction;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.youtube.com/watch?v=oSWTXtMglKE&t=138sI
  */
 public class TreeNode<T> {
+	private static final System.Logger LOGGER = System.getLogger(TreeNode.class.getName());
 
 	public T value;
 	public TreeNode<T> left;
@@ -135,12 +138,11 @@ public class TreeNode<T> {
 //		t.right.right.right = new TreeNode<>(4);
 		TraversalLevelOrder<Integer> printLevelOrder =  new TraversalLevelOrder<>();
 		printLevelOrder.printLevelOrder(t);
-		System.out.println();
-		System.out.println("Is Balanced = " + IsBalancedTree.isBalanced(t));
+		LOGGER.log(INFO, "Is Balanced = " + IsBalancedTree.isBalanced(t));
 		
-		System.out.println("Is Binary Tree (1) = " + IsBinarySearchTree.isBinarySearchTree(t));
+		LOGGER.log(INFO, "Is Binary Tree (1) = " + IsBinarySearchTree.isBinarySearchTree(t));
 		
-		System.out.println("Is Binary Tree (2) = " + IsBinarySearchTreeWithDuplicate.isBinarySearchTreeWithDuplicate(t));
+		LOGGER.log(INFO, "Is Binary Tree (2) = " + IsBinarySearchTreeWithDuplicate.isBinarySearchTreeWithDuplicate(t));
 		TreeNode<Integer> binaryTree = new TreeNode<>(0);
 
 		InsertInLevelOrder.insertInLevelOrder(binaryTree, 3);
@@ -152,73 +154,73 @@ public class TreeNode<T> {
 		InsertInLevelOrder.insertInLevelOrder(binaryTree,1);
 		InsertInLevelOrder.insertInLevelOrder(binaryTree,10);
 
-		System.out.println("Tree size = " + binaryTree.size());
+		LOGGER.log(INFO, "Tree size = " + binaryTree.size());
 		
-		System.out.println("Tree height = " + binaryTree.height());
+		LOGGER.log(INFO, "Tree height = " + binaryTree.height());
 		
 		TreeNode<Integer> max = binaryTree.findMax((x, y) -> x > y);
 
 		if (max != null)
-			System.out.println("Max value = " + max.value);
+			LOGGER.log(INFO, "Max value = " + max.value);
 		else
-			System.out.println("Invalid input NULL");
+			LOGGER.log(INFO, "Invalid input NULL");
 
 		TreeNode<Integer> min = binaryTree.findMin((x, y) -> x < y);
 
 		if (min != null)
-			System.out.println("Min value = " + min.value);
+			LOGGER.log(INFO, "Min value = " + min.value);
 		else
-			System.out.println("Invalid input NULL");
+			LOGGER.log(INFO, "Invalid input NULL");
 		
 		List<Integer> output = TraversalLevelOrder.traverseLevelOrder(binaryTree);
-		System.out.println("Level order" + output);
+		LOGGER.log(INFO, "Level order" + output);
 
-		System.out.println("Insert 8 at Level order");
+		LOGGER.log(INFO, "Insert 8 at Level order");
 		InsertInLevelOrder.insertInLevelOrder(binaryTree, 8);
 
 		output = TraversalLevelOrder.traverseLevelOrder(binaryTree);
-		System.out.println("Level order" + output);
+		LOGGER.log(INFO, "Level order" + output);
 		
 		output = TraverseInOrder.inorderTraversal(binaryTree);
-		System.out.println("Inorder" + output);
+		LOGGER.log(INFO, "Inorder" + output);
 		
 		output = TraversePostOrder.postorderTraversal(binaryTree);
-		System.out.println("Postorder" + output);
+		LOGGER.log(INFO, "Postorder" + output);
 		
 		output = TraversePreOrder.preorderTraversal(binaryTree);
-		System.out.println("Preorder" + output);
+		LOGGER.log(INFO, "Preorder" + output);
 		
 		output = TraversalLevelOrder.traverseLevelOrder(binaryTree);
-		System.out.println("Level order" + output);
+		LOGGER.log(INFO, "Level order" + output);
 		
-		System.out.println("Level order with line break");
+		LOGGER.log(INFO, "Level order with line break");
 		printLevelOrder.printLevelOrder(t);
 		
 		output = TraversalLevelOrder.traverseLevelOrder(binaryTree);
-		System.out.println("\nBefore (Level order) " + output);
+		LOGGER.log(INFO, "\nBefore (Level order) " + output);
 
 		int deleteValue = 3;
-		System.out.println("Delete " +  deleteValue);
+		LOGGER.log(INFO, "Delete " +  deleteValue);
 		boolean deleted = DeleteTreeNode.delete(binaryTree, deleteValue);
 
-		System.out.println("Node " + deleteValue + " deleted ? : " + deleted);
+		LOGGER.log(INFO, "Node " + deleteValue + " deleted ? : " + deleted);
 
 		output = TraversalLevelOrder.traverseLevelOrder(binaryTree);
-		System.out.println("After (Level order) " + output);
+		LOGGER.log(INFO, "After (Level order) " + output);
 		
 		TreeNode<Integer> t1 = new TreeNode<>(0);
 		t1.left = new TreeNode<>(1);
 		t1.left.left = new TreeNode<>(2);
 		t1.left.right = new TreeNode<>(3);
-		System.out.println("In-order " + TraverseInOrder.inorderTraversal(t1));
+		LOGGER.log(INFO, "In-order " + TraverseInOrder.inorderTraversal(t1));
 		
 		TreeNode<Integer> t2 = new TreeNode<>(1);
 		t2.left = new TreeNode<>(2);
 		t2.right = new TreeNode<>(0);
 		t2.right.left = new TreeNode<>(3);
-		System.out.println("In-order " + TraverseInOrder.inorderTraversal(t2));
+		LOGGER.log(INFO, "In-order " + TraverseInOrder.inorderTraversal(t2));
 		
-		System.out.println("Do Tree t1 and t2 has same in-order traversal: " + CompareInOrder.compareInorder(t1, t2));
+		LOGGER.log(INFO, "Do Tree t1 and t2 has same in-order traversal: " + CompareInOrder.compareInorder(t1, t2));
 	}
 
 }

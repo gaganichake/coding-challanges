@@ -1,9 +1,12 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Calculate x to the power of n
  */
 public class Pow {
+	private static final System.Logger LOGGER = System.getLogger(Pow.class.getName());
 
 	// Iterative O(n)
 	public static double pow(double x, int n) {
@@ -56,13 +59,13 @@ public class Pow {
 
 	public static void main(String[] args) {
 
-		System.out.println(pow(5, 3));
-		System.out.println(pow(2, -4));
+		LOGGER.log(INFO, String.valueOf(pow(5, 3)));
+		LOGGER.log(INFO, String.valueOf(pow(2, -4)));
 
-		System.out.println(powRec(5, 3));
-		System.out.println(powRec(2, -4));
+		LOGGER.log(INFO, String.valueOf(powRec(5, 3)));
+		LOGGER.log(INFO, String.valueOf(powRec(2, -4)));
 
-		System.out.println(fastPow(5, 3));
-		System.out.println(fastPow(2, -4));
+		LOGGER.log(INFO, String.valueOf(fastPow(5, 3)));
+		LOGGER.log(INFO, String.valueOf(fastPow(2, -4)));
 	}
 }

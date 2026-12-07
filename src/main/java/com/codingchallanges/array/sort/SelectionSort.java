@@ -4,6 +4,8 @@ import com.codingchallanges.array.Utility;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * SelectionSort
  * <p>
@@ -17,6 +19,7 @@ import java.util.Arrays;
  * Continue doing this until all elements are in place.
  */
 public class SelectionSort {
+	private static final System.Logger LOGGER = System.getLogger(SelectionSort.class.getName());
 
 	public static void selectionSort(int[] array) {
 
@@ -47,11 +50,11 @@ public class SelectionSort {
 
 		int[] array = {7, 3, 5, 1, 6, 2, 4};
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		selectionSort(array);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 
 	}
 

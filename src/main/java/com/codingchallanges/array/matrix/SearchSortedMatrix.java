@@ -2,11 +2,14 @@ package com.codingchallanges.array.matrix;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 11.6 Give an M x N matrix in which each row and each column is sorted in ascending
  * order, write a method to find an element.
  */
 public class SearchSortedMatrix {
+	private static final System.Logger LOGGER = System.getLogger(SearchSortedMatrix.class.getName());
 
 	/**
 	 * A common approach would be to apply binary search on each row. That would take
@@ -72,8 +75,8 @@ public class SearchSortedMatrix {
 
 		int[][] matrix = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
 
-		System.out.println(Arrays.toString(searchSortedMatrixBinarySearch(matrix, 7)));
-		System.out.println(Arrays.toString(searchSortedMatrixUsingNewArray(matrix, 7)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(searchSortedMatrixBinarySearch(matrix, 7))));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(searchSortedMatrixUsingNewArray(matrix, 7))));
 	}
 
 }

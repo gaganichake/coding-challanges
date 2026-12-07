@@ -3,6 +3,9 @@ package com.codingchallanges.hashmap;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Verifying an Alien Dictionary
  *
@@ -17,6 +20,7 @@ import java.util.Map;
  * in this alien language.
  */
 public class VerifyAlienDictionary {
+		private static final System.Logger LOGGER = System.getLogger(VerifyAlienDictionary.class.getName());
 
 		/*
 		 * Words are sorted in ascending order as per the new language
@@ -28,7 +32,7 @@ public class VerifyAlienDictionary {
 
 	        for (int i = 0; i < order.length(); ++i) {
 
-	        	index[order.charAt(i) - 'a'] = i; System.out.println((order.charAt(i) - 'a')+"|"+order.charAt(i)+"|"+i);
+	        	index[order.charAt(i) - 'a'] = i; LOGGER.log(DEBUG, String.valueOf((order.charAt(i) - 'a')+"|"+order.charAt(i)+"|"+i));
 	        }
 
 	        for (int i = 0; i < words.length - 1; ++i) {
@@ -79,7 +83,7 @@ public class VerifyAlienDictionary {
 
 //		String[] words = {"a","ba","abcd"};
 
-		System.out.println(isAlienSorted2(words, order));
+		LOGGER.log(INFO, String.valueOf(isAlienSorted2(words, order)));
 	}
 
 	// Using Map or HashTable. Time O(n)

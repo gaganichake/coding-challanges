@@ -3,6 +3,8 @@ package com.codingchallanges.tree.binarysearchtree;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * CTCI 11.8 (compare with CTCI 4.3)
  * This tree help in storing a sorted array as binary tree with properties of an array.
@@ -11,7 +13,8 @@ import java.util.List;
  *
  */
 public class RankTreeNode {
-	
+	private static final System.Logger LOGGER = System.getLogger(RankTreeNode.class.getName());
+
 	public int value;
 	public RankTreeNode left;
 	public RankTreeNode right;
@@ -95,8 +98,8 @@ public class RankTreeNode {
 		tree.insertRankNode(23);
 		tree.insertRankNode(24);
 
-		System.out.println("Print in Level Order");
-		System.out.println(tree.getLevelOrder());
-		System.out.println("Rank of 24: " + tree.getRankOfNode(24));
+		LOGGER.log(INFO, "Print in Level Order");
+		LOGGER.log(INFO, String.valueOf(tree.getLevelOrder()));
+		LOGGER.log(INFO, "Rank of 24: " + tree.getRankOfNode(24));
 	}
 }

@@ -2,12 +2,15 @@ package com.codingchallanges.array.sort;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/ctci-array-left-rotation/problem">RotateLeft</a>
  * <p>
  * Rotate Left <
  */
 public class RotateLeft {
+	private static final System.Logger LOGGER = System.getLogger(RotateLeft.class.getName());
 
 	/*
 	 * Time complexity: O(n*d)
@@ -71,7 +74,7 @@ public class RotateLeft {
 
 		rotateLeft2(a, 2);
 
-		System.out.println(Arrays.toString(a));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(a)));
 
 	}
 

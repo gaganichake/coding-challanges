@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://algorithms.tutorialhorizon.com/colorful-numbers/
  * http://www.careercup.com/question?id=4863869499473920
@@ -41,6 +43,7 @@ import java.util.Set;
  */
 
 public class ColorfulNumbers {
+	private static final System.Logger LOGGER = System.getLogger(ColorfulNumbers.class.getName());
 
 	public static boolean isColorfulNumber(int n) {
 
@@ -161,8 +164,8 @@ public class ColorfulNumbers {
 //		numbers.add(9999);
 
 		for (Integer number : numbers) {
-			System.out.println("Input = " + number);
-			System.out.println(number + " is a Colorful Number? " + isColorfulNumber(number) + "\n");
+			LOGGER.log(INFO, "Input = " + number);
+			LOGGER.log(INFO, String.valueOf(number + " is a Colorful Number? " + isColorfulNumber(number) + "\n"));
 		}
 	}
 }

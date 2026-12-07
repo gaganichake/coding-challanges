@@ -2,7 +2,10 @@ package com.codingchallanges.array;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class ArrayCopyExample {
+ private static final System.Logger LOGGER = System.getLogger(ArrayCopyExample.class.getName());
 
 /**
  * Examples of array conversions to different data sets
@@ -17,115 +20,108 @@ public class ArrayCopyExample {
 
     public static void main(String[] arg) {
 
-        {
-            System.out.println("1. Clone an array int[] array");
-            int[] myArray = {5, 6, 7};
+        cloneArray();
 
-            int[] array = myArray.clone();
+        copyOfArray();
 
-            System.out.println("int[] array = " + Arrays.toString(array));
-        }
+        copyRangeOfArray();
 
-        {
-            System.out.println("2. Copy of array, it will return a new sub-array based on desired size. All positions start from 0");
+        copyOfArrayList();
 
-            int[] myArray = {5, 6, 7};
+        assingDefaultValueToArray();
 
-            int[] array = Arrays.copyOf(myArray, 2);
+        swapValuesOfArrayList();
 
-            System.out.println("int[] array = " + Arrays.toString(array));
-        }
+        alphabateIndex();
 
-        {
-            System.out.println("3. Copy one array to another array");
+        heapTest(new PriorityQueue<>()); // default is Min heap
 
-            int[] myArray = {5, 6, 7};
+        heapTest(new PriorityQueue<>(Comparator.reverseOrder())); // Max heap
 
-            int[] array = new int[2];
+        charToString();
 
-            Arrays.stream(array).sum();
+    }
 
-            System.arraycopy(myArray, 1, array, 0, 2);
+    private static void charToString() {
+        char[] chars = {'a', 'b', 'c'};
 
-            System.out.println("int[] array = " + Arrays.toString(array));
-        }
+        LOGGER.log(DEBUG, () -> String.valueOf(new String(chars)));
+        LOGGER.log(DEBUG, () -> String.valueOf(String.valueOf(chars)));
+    }
 
-        {
-            System.out.println("4. Create a copy of existing ArrayList");
+    private static void heapTest(PriorityQueue<Integer> heap) {
+        heap.add(100);
+        heap.add(1);
+        heap.add(50);
 
-            List<Integer> originalArrayList = new ArrayList<>();
-            originalArrayList.add(1);
-            originalArrayList.add(2);
+        LOGGER.log(DEBUG, () -> String.valueOf(heap.peek()));
+    }
 
-            List<Integer> arrayList = new ArrayList<>(originalArrayList);
+    private static void alphabateIndex() {
+        LOGGER.log(DEBUG, () -> "'b' - 'a' = " + ('b' - 'a'));
+        LOGGER.log(DEBUG, () -> "'z' - 'a' = " + ('z' - 'a'));
+        LOGGER.log(DEBUG, () -> "'B' - 'A' = " + ('B' - 'A'));
+        LOGGER.log(DEBUG, () -> "'Z' - 'A' = " + ('Z' - 'A'));
+        LOGGER.log(DEBUG, () -> "'a' - 'A' = " + ('a' - 'A'));
+        LOGGER.log(DEBUG, () -> "'z' - 'Z' = " + ('z' - 'Z'));
+        LOGGER.log(DEBUG, () -> "'a' - 'Z' = " + ('a' - 'Z'));
+        LOGGER.log(DEBUG, () -> String.valueOf((char)('Z'+1) + ", " + (char)('Z'+2) + ", " + (char)('Z'+3)
+                + ", " + (char)('Z'+4) + ", " + (char)('Z'+5) + ", " + (char)('Z'+6)
+                + ", " + (char)('Z'+7) + ", " + (char)('Z'+8)));
+    }
 
-            System.out.println("List<Integer> arrayList = " + arrayList);
-        }
+    private static void swapValuesOfArrayList() {
+        List<Integer> list = new ArrayList<>();
+        list.add(1);
+        list.add(2);
 
-        {
-            System.out.println("5. Assigns a default value to each element of the array");
+        Collections.swap(list, 0, 1);
+        LOGGER.log(DEBUG, () -> "7. Swaps the elements at the specified positions in a Array list: Collections.swap(list, i, j): " + list);
+    }
 
-            int[] array = new int[10];
+    private static void assingDefaultValueToArray() {
+        int[] array = new int[10];
 
-            array: Arrays.fill(array, -1);
+        Arrays.fill(array, -1);
 
-            System.out.println("int[] array = " + Arrays.toString(array));
+        LOGGER.log(DEBUG, () -> "5. Assigns a default value to each element of the array: " + Arrays.toString(array));
+    }
 
-        }
+    private static void copyOfArrayList() {
+        List<Integer> originalArrayList = new ArrayList<>();
+        originalArrayList.add(1);
+        originalArrayList.add(2);
 
-        {
-            System.out.println("7. Swaps the elements at the specified positions in a Array list: Collections.swap(list, i, j);");
+        List<Integer> arrayList = new ArrayList<>(originalArrayList);
 
-            List<Integer> list = new ArrayList<>();
-            list.add(1);
-            list.add(2);
+        LOGGER.log(DEBUG, () -> "4. Create a copy of ArrayList: " + arrayList);
+    }
 
-            Collections.swap(list, 0, 1);
-            System.out.println(list);
+    private static void copyRangeOfArray() {
+        int[] myArray = {5, 6, 7};
 
-        }
+        int[] array = new int[2];
 
-        {
-            System.out.println("'b' - 'a' = " + ('b' - 'a'));
-            System.out.println("'z' - 'a' = " + ('z' - 'a'));
-            System.out.println("'B' - 'A' = " + ('B' - 'A'));
-            System.out.println("'Z' - 'A' = " + ('Z' - 'A'));
-            System.out.println("'a' - 'A' = " + ('a' - 'A'));
-            System.out.println("'z' - 'Z' = " + ('z' - 'Z'));
-            System.out.println("'a' - 'Z' = " + ('a' - 'Z'));
-            System.out.println((char)('Z'+1) + ", " + (char)('Z'+2) + ", " + (char)('Z'+3)
-                    + ", " + (char)('Z'+4) + ", " + (char)('Z'+5) + ", " + (char)('Z'+6)
-                    + ", " + (char)('Z'+7) + ", " + (char)('Z'+8));
+        System.arraycopy(myArray, 1, array, 0, 2);
 
-        }
+        LOGGER.log(DEBUG, () -> "3. Copy one array to another array: " + Arrays.toString(array));
+    }
 
-        {
-            // 1. PriorityQueue<Integer> minHeap = new PriorityQueue<Integer>(); // default is Min heap
-            PriorityQueue<Integer> minHeap = new PriorityQueue<>();
-            minHeap.add(100);
-            minHeap.add(1);
-            minHeap.add(50);
+    private static void copyOfArray() {
 
-            System.out.println(minHeap.peek());
-        }
+        int[] myArray = {5, 6, 7};
 
-        {
-            // 2. PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
-            PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
-            maxHeap.add(100);
-            maxHeap.add(1);
-            maxHeap.add(50);
+        int[] array = Arrays.copyOf(myArray, 2);
 
-            System.out.println(maxHeap.peek());
-        }
+        LOGGER.log(DEBUG, () -> "2. Copy of array, it will return a new sub-array based on desired size. All positions start from 0: " + Arrays.toString(array));
+    }
 
-        {
-            char[] chars = {'a', 'b', 'c'};
+    private static void cloneArray() {
+        int[] myArray = {5, 6, 7};
 
-            System.out.println(new String(chars));
-            System.out.println(String.valueOf(chars));
-        }
+        int[] array = myArray.clone();
 
+        LOGGER.log(DEBUG, () -> "1. Clone an array int[]: " + Arrays.toString(array));
     }
 
 }

@@ -2,6 +2,9 @@ package com.codingchallanges.array.string;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
 Given a String and Array of Integer, Insert comma to the string based on the Array.
  * <p>
@@ -19,13 +22,14 @@ Another Example:
 Output: "AS12,3-asd,mn,as-123lasd,kn,w13==1,21232139,"
  */
 public class InsertComma {
+    private static final System.Logger LOGGER = System.getLogger(InsertComma.class.getName());
 
     public static void main(String[] args) {
 
 //        System.out.println(solution2("AS123-asdmnas-123lasdknw13==121232139sdmjlasd12321llall123213213klasdlasdsadas",
 //                new int[]{4, 5, 2, 10, 2, 6, 8}));
-        System.out.println(solution2("AS123-asdmnas-123lasdknw13==21232139",
-                new int[]{4, 5, 2, 10, 2, 6, 8}));
+        LOGGER.log(INFO, String.valueOf(solution2("AS123-asdmnas-123lasdknw13==21232139",
+                new int[]{4, 5, 2, 10, 2, 6, 8})));
 
     }
     private static String solution2(String str, int[] offsets) {
@@ -36,14 +40,14 @@ public class InsertComma {
         int totalOffset = 0;
 
         for (int i = 0; i < offsets.length; i++) {
-            System.out.println(totalOffset + ", " + (totalOffset+i) + ", " + (totalOffset + offsets[i]));
+            LOGGER.log(DEBUG, String.valueOf(totalOffset + ", " + (totalOffset+i) + ", " + (totalOffset + offsets[i])));
             System.arraycopy(src, totalOffset, dest, totalOffset+i, totalOffset + offsets[i]);
 
             totalOffset = totalOffset + offsets[i];
             dest[totalOffset + i] = ',';
-            System.out.println(new String(dest));
+            LOGGER.log(DEBUG, () -> String.valueOf(new String(dest)));
         }
-        System.out.println(totalOffset + ", " + (totalOffset+offsets.length) + ", " + (str.length() - totalOffset));
+        LOGGER.log(DEBUG, String.valueOf(totalOffset + ", " + (totalOffset+offsets.length) + ", " + (str.length() - totalOffset)));
         if(totalOffset < src.length) {
             System.arraycopy(src, totalOffset, dest, totalOffset+offsets.length, str.length() - totalOffset);
         }

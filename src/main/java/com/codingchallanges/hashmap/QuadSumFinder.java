@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * You have to write a Java function that accepts a list of distinct integers and a target sum as input.
  * The aim is to identify exactly four numbers in the list that, when summed, equal this target.
@@ -32,6 +34,7 @@ import java.util.*;
 
 
 public class QuadSumFinder {
+    private static final System.Logger LOGGER = System.getLogger(QuadSumFinder.class.getName());
 
     public static List<Integer> findQuadSum(int targetSum, List<Integer> numbers) {
         int length = numbers.size();
@@ -72,6 +75,6 @@ public class QuadSumFinder {
     public static void main(String[] args) {
         List<Integer> numbers = Arrays.asList(5, 15, 2, 7, 8, 4);
         int target = 24;
-        System.out.println(findQuadSum(target, numbers));
+        LOGGER.log(INFO, String.valueOf(findQuadSum(target, numbers)));
     }
 }

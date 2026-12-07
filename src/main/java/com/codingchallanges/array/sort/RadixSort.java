@@ -2,12 +2,15 @@ package com.codingchallanges.array.sort;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Time complexity: O(w * n) where n is the number of keys, and w is the key length.
  * <p>
  * Space complexity: O(w + n)
  */
 public class RadixSort {
+	private static final System.Logger LOGGER = System.getLogger(RadixSort.class.getName());
 
 	public static void radixSort(int[] array) {
 
@@ -50,11 +53,11 @@ public class RadixSort {
 
 		int[] array = {7, 3, 5, 1, 6, 2, 4, 8, 0, 9, 100, 10, 300, 200, 333, 666666, 4444, 9999999, 55555};
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		radixSort(array);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 	}
 
 }

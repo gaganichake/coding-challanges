@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * climbingStaircase
  *
@@ -18,6 +20,7 @@ import java.util.List;
  * Compare with https://leetcode.com/problems/combination-sum/
  */
 public class ClimbingStraicase {
+	private static final System.Logger LOGGER = System.getLogger(ClimbingStraicase.class.getName());
 
 	public static int[][] climbingStaircase(int n, int k) {
 
@@ -80,7 +83,7 @@ public class ClimbingStraicase {
 		int[][] list = climbingStaircase(7,3);
 
 		for(int[] array : list) {
-			System.out.println(Arrays.toString(array));
+			LOGGER.log(INFO, String.valueOf(Arrays.toString(array)));
 		}
 	}
 

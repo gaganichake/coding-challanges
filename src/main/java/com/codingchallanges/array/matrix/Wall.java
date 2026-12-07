@@ -1,5 +1,7 @@
 package com.codingchallanges.array.matrix;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /** 
  * <a href="https://www.codewars.com/kata/5a3f1c0e8f27f2d9b00000b4/train/java">analyze_brick</a>
  * <p>
@@ -79,6 +81,7 @@ package com.codingchallanges.array.matrix;
  * */
 
 public class Wall {
+        private static final System.Logger LOGGER = System.getLogger(Wall.class.getName());
 
         public static void main(String[] argv) {
             int[][] brick_wall_7 = {
@@ -105,14 +108,14 @@ public class Wall {
                     {3}
             };
 
-            System.out.println(analyze_brick(brick_wall_7, 0, 2));
-            System.out.println(analyze_brick(brick_wall_7, 2, 5));
-            System.out.println(analyze_brick(brick_wall_7, 4, 2));
-            System.out.println(analyze_brick(brick_wall_7, 5, 6));
-            System.out.println(analyze_brick(brick_wall_7, 5, 7));
-            System.out.println(analyze_brick(brick_wall_8, 1, 1));
-            System.out.println(analyze_brick(brick_wall_9, 0, 4));
-            System.out.println(analyze_brick(brick_wall_10, 0, 2));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_7, 0, 2)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_7, 2, 5)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_7, 4, 2)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_7, 5, 6)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_7, 5, 7)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_8, 1, 1)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_9, 0, 4)));
+            LOGGER.log(INFO, String.valueOf(analyze_brick(brick_wall_10, 0, 2)));
 
         }
 

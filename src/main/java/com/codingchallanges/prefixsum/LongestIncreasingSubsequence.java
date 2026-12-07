@@ -2,11 +2,14 @@ package com.codingchallanges.prefixsum;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * CTCI 11.7 Sub-Problem: Longest Increasing Subsequence
  *
  */
 public class LongestIncreasingSubsequence {
+	private static final System.Logger LOGGER = System.getLogger(LongestIncreasingSubsequence.class.getName());
 
 	// This solution is different from given in the book
 	public static int[] longestIncreasingSequence(int[] array){
@@ -38,7 +41,7 @@ public class LongestIncreasingSubsequence {
 
 		//Please note this array is partially sorted, having sorted sub-sequences
 
-		System.out.println(Arrays.toString(longestIncreasingSequence(new int[] {13, 14, 10, 11, 12})));
-		System.out.println(Arrays.toString(longestIncreasingSequence(new int[] {1, 9, 10, 5, 7})));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(longestIncreasingSequence(new int[] {13, 14, 10, 11, 12}))));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(longestIncreasingSequence(new int[] {1, 9, 10, 5, 7}))));
 	}
 }

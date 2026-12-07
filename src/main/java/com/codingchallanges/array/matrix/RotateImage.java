@@ -4,6 +4,8 @@ import com.codingchallanges.array.Utility;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * rotateImage
  * <p>
@@ -30,6 +32,7 @@ import java.util.Arrays;
  * [9,6,3]]
  */
 public class RotateImage {
+	private static final System.Logger LOGGER = System.getLogger(RotateImage.class.getName());
 
 	static int[][] rotateImage(int[][] a) {
 
@@ -57,7 +60,7 @@ public class RotateImage {
 				{4,5,6},
 				{7,8,9}
 		};
-		System.out.println(Utility.printArray(rotateImage(a)));
+		LOGGER.log(INFO, String.valueOf(Utility.printArray(rotateImage(a))));
 	}
 
 }

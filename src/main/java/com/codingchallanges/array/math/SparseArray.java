@@ -4,7 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class SparseArray {
+    private static final System.Logger LOGGER = System.getLogger(SparseArray.class.getName());
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -35,9 +38,9 @@ public class SparseArray {
           // for each query, we look for how many times it occurs and we print on screen the value.
             final String line = scanner.nextLine();
             if (mapWords.containsKey(line)) {
-                System.out.println(mapWords.get(line));
+                LOGGER.log(DEBUG, () -> String.valueOf(mapWords.get(line)));
             } else {
-                System.out.println(0);
+                LOGGER.log(DEBUG, () -> String.valueOf(0));
             }
         }
     }

@@ -1,6 +1,9 @@
 package com.codingchallanges.array.interval;
 
 import java.util.*;
+
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
 /*
 GE Health Care, June 2025
 
@@ -17,6 +20,7 @@ Output -
  */
 
 public class AvailableTimeWindow {
+    private static final System.Logger LOGGER = System.getLogger(AvailableTimeWindow.class.getName());
 
     public static void main(String[] args) {
 
@@ -27,7 +31,7 @@ public class AvailableTimeWindow {
         persons.add(person1);
         persons.add(person2);
         persons.add(person3);
-        System.out.println(Arrays.deepToString(availability(persons)));
+        LOGGER.log(INFO, String.valueOf(Arrays.deepToString(availability(persons))));
     }
 
     // Find common time windows where all persons are available
@@ -42,7 +46,7 @@ public class AvailableTimeWindow {
         // Sort the time slots by start time
         timeSlots.sort(Comparator.comparingInt((int[] a) -> a[0]).thenComparingInt(a -> a[1]));
 
-        System.out.println(Arrays.deepToString(timeSlots.toArray()));
+        LOGGER.log(DEBUG, () -> String.valueOf(Arrays.deepToString(timeSlots.toArray())));
 
         List<int[]> commonSlots = new ArrayList<>();
         int[] currentSlot = timeSlots.get(0);

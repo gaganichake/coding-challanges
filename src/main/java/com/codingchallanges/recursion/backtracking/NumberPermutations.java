@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.backtracking;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Given an array nums of distinct integers, return all the possible permutations.
  * You can return the answer in any order.
@@ -13,6 +15,7 @@ import java.util.List;
  * Compare with https://leetcode.com/problems/subsets/
  */
 public class NumberPermutations {
+	private static final System.Logger LOGGER = System.getLogger(NumberPermutations.class.getName());
 
 	public static List<List<Integer>> permute(int[] nums) {
 
@@ -50,7 +53,7 @@ public class NumberPermutations {
 
 		int[] nums = { 1, 2, 3 };
 
-		System.out.println(permute(nums));
+		LOGGER.log(INFO, String.valueOf(permute(nums)));
 
 	}
 

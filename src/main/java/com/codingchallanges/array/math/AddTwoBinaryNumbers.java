@@ -1,5 +1,8 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Add to binary numbers given as String
  * <p>
@@ -27,6 +30,7 @@ package com.codingchallanges.array.math;
  * =   10000
  */
 public class AddTwoBinaryNumbers {
+	private static final System.Logger LOGGER = System.getLogger(AddTwoBinaryNumbers.class.getName());
 
 	// This is what I coded during the interview.
 //	public String sum (String n1, String n2){
@@ -85,7 +89,7 @@ public class AddTwoBinaryNumbers {
 
 		    sb.append(sum % 2);
 		    carry = sum / 2;
-			System.out.println(sb);
+			LOGGER.log(DEBUG, () -> String.valueOf(sb));
 		  }
 
 		  sb.append(carry);
@@ -96,7 +100,7 @@ public class AddTwoBinaryNumbers {
 
 	public static void main(String[] arg) {
 
-		System.out.println(sum("11", "111"));//Output: 1010
+		LOGGER.log(INFO, String.valueOf(sum("11", "111")));//Output: 1010
 //		System.out.println(sum("101", "1011"));//Output: 10000
 	}
 }

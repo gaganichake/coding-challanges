@@ -1,5 +1,7 @@
 package com.codingchallanges.prefixsum;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * There is a biker going on a road trip. The road trip consists of n + 1 points at different altitudes.
  * The biker starts his trip on point 0 with altitude equal 0.
@@ -20,6 +22,7 @@ package com.codingchallanges.prefixsum;
  * <a href="https://leetcode.com/problems/find-the-highest-altitude">find-the-highest-altitude</a>
  */
 public class LargestAltitude {
+    private static final System.Logger LOGGER = System.getLogger(LargestAltitude.class.getName());
 
     public static int largestAltitude(int[] gain) {
 
@@ -38,6 +41,6 @@ public class LargestAltitude {
     public static void main(String[] args) {
         int[] gain = {-5,1,5,0,-7};
 
-        System.out.println(largestAltitude(gain));
+        LOGGER.log(INFO, String.valueOf(largestAltitude(gain)));
     }
 }

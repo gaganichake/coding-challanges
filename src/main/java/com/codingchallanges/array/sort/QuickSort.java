@@ -4,6 +4,9 @@ import com.codingchallanges.array.Utility;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/quicksort2/problem">quicksort2</a>
  * <p>
@@ -12,6 +15,7 @@ import java.util.Arrays;
  * Quick Sort is a Divide and Conquer algorithm
  */
 public class QuickSort {
+	private static final System.Logger LOGGER = System.getLogger(QuickSort.class.getName());
 
 	public static void quickSort(int[] array) {
 
@@ -26,13 +30,13 @@ public class QuickSort {
 
 		int mid = (left + right) / 2;
 
-		int pivot = array[mid];System.out.println("Pivot: " + pivot);
+		int pivot = array[mid];LOGGER.log(DEBUG, () -> "Pivot: " + pivot);
 
 		int partitionIndex  = partition(array, left, right, pivot);
 
-		quickSort(array, left, partitionIndex-1);System.out.println("> " + Arrays.toString(array));
+		quickSort(array, left, partitionIndex-1);LOGGER.log(DEBUG, () -> "> " + Arrays.toString(array));
 
-		quickSort(array, partitionIndex, right);System.out.println("> " + Arrays.toString(array));
+		quickSort(array, partitionIndex, right);LOGGER.log(DEBUG, () -> "> " + Arrays.toString(array));
 
 	}
 
@@ -66,10 +70,10 @@ public class QuickSort {
 
 		int[] array = {7, 3, 5, 1, 6, 2, 4};
 
-		System.out.println("Before: " + Arrays.toString(array));
+		LOGGER.log(INFO, "Before: " + Arrays.toString(array));
 
 		quickSort(array);
 
-		System.out.println("After: " + Arrays.toString(array));
+		LOGGER.log(INFO, "After: " + Arrays.toString(array));
 	}
 }

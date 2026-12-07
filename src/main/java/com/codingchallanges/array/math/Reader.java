@@ -1,5 +1,7 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/read-n-characters-given-read4/">read-n-characters-given-read4</a>
  * <p>
@@ -7,6 +9,7 @@ package com.codingchallanges.array.math;
  *     int read4(char[] buf4);
  */
 public class Reader extends Reader4{
+	private static final System.Logger LOGGER = System.getLogger(Reader.class.getName());
 
 	/**
      * @param buf Destination buffer
@@ -37,10 +40,10 @@ public class Reader extends Reader4{
 	public static void main(String[] args) {
 
 		Reader reader = new Reader();
-		System.out.println(reader.read(new char[999999], 0));
-		System.out.println(reader.read(new char[999999], 4));
-		System.out.println(reader.read(new char[999999], 5));
-		System.out.println(reader.read(new char[999999], 25));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 0)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 4)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 5)));
+		LOGGER.log(INFO, String.valueOf(reader.read(new char[999999], 25)));
 
 	}
 

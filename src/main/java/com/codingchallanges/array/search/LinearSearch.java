@@ -1,6 +1,9 @@
 package com.codingchallanges.array.search;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class LinearSearch {
+	private static final System.Logger LOGGER = System.getLogger(LinearSearch.class.getName());
 
 	public static int linearSearch(int[] array, int k) {
 
@@ -22,8 +25,8 @@ public class LinearSearch {
 		int index = linearSearch(array, lookup);
 
 		if (index > 0)
-			System.out.println("The number " + lookup + " found at possition " + index);
+			LOGGER.log(INFO, "The number " + lookup + " found at possition " + index);
 		else
-			System.out.println("The number " + lookup + " not found at any possition");
+			LOGGER.log(INFO, "The number " + lookup + " not found at any possition");
 	}
 }

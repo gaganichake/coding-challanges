@@ -2,11 +2,14 @@ package com.codingchallanges.array.binarysearch;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * CTCI 11.5 Given a sorted array of strings which is interspersed with empty strings, write
  * a method to find the location of a given string
  */
 public class BinarySearchWithEmptyBlocks {
+	private static final System.Logger LOGGER = System.getLogger(BinarySearchWithEmptyBlocks.class.getName());
 
 	/*
 	 * First try to solve this problem with numbers. Consider -1 as entry block
@@ -91,27 +94,27 @@ public class BinarySearchWithEmptyBlocks {
 	public static void main(String[] arg) {
 
 		int[] array = {2, -1, 7, 10, -1, -1, -1, 60, 99};
-		System.out.println(Arrays.stream(array));
+		LOGGER.log(INFO, String.valueOf(Arrays.stream(array)));
 		int key = 10;
 
 		int index = binarySearch(array, 0, array.length - 1, key);
 
 		if (index != -1)
-			System.out.println("The number " + key + " found at position " + index);
+			LOGGER.log(INFO, "The number " + key + " found at position " + index);
 		else
-			System.out.println("The number " + key + " not found at any position");
+			LOGGER.log(INFO, "The number " + key + " not found at any position");
 
 
 		String[] arrayString = "a,,ab,,,,abc,abcd,,,abce,,abcdf".split(",");
-		System.out.println(Arrays.asList(arrayString));
+		LOGGER.log(INFO, String.valueOf(Arrays.asList(arrayString)));
 
 		String keyStr = "abce";
 
 		int index2 = binarySearchString(arrayString, 0, arrayString.length - 1, keyStr);
 
 		if (index2 != -1)
-			System.out.println("The string '" + keyStr + "' found at position " + index2);
+			LOGGER.log(INFO, "The string '" + keyStr + "' found at position " + index2);
 		else
-			System.out.println("The number '" + keyStr + "' not found at any position");
+			LOGGER.log(INFO, "The number '" + keyStr + "' not found at any position");
 	}
 }

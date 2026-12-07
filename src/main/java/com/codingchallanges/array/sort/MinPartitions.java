@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.hackerrank.com/challenges/min-partitions">Min Partitions</a>
  * <p>
@@ -27,11 +29,12 @@ import java.util.List;
  * capacity list shows the capacity of the partitions.
  */
 public class MinPartitions {
+    private static final System.Logger LOGGER = System.getLogger(MinPartitions.class.getName());
 
     public static void main(String[] args) {
 
-        System.out.println(minPartitions(Arrays.asList(2, 4, 0, 3, 1), Arrays.asList(5, 2, 5, 6)));
-        System.out.println(minPartitions(Arrays.asList(2, 4, 1, 3, 1), Arrays.asList(3, 5, 2, 4, 5)));
+        LOGGER.log(INFO, String.valueOf(minPartitions(Arrays.asList(2, 4, 0, 3, 1), Arrays.asList(5, 2, 5, 6))));
+        LOGGER.log(INFO, String.valueOf(minPartitions(Arrays.asList(2, 4, 1, 3, 1), Arrays.asList(3, 5, 2, 4, 5))));
     }
 
     /*

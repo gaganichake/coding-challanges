@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * isAnagramStrings
  * <p>
@@ -23,6 +25,7 @@ import java.util.List;
  * will be separated by one space. Also, no sentence will start or begin with a space.
  */
 public class AnagramStrings {
+	private static final System.Logger LOGGER = System.getLogger(AnagramStrings.class.getName());
 
 	public static boolean isAnagramStrings(String s, String t) {
 
@@ -58,9 +61,9 @@ public class AnagramStrings {
 
 	public static void main(String[] args) {
 
-		System.out.println(isAnagramStrings("a bored cat", "act boerd a") );
+		LOGGER.log(INFO, String.valueOf(isAnagramStrings("a bored cat", "act boerd a")));
 
-		System.out.println(isAnagramStrings("abc abcdef mom abcdefgh", "bca abcefd abcdefgh mo") );
+		LOGGER.log(INFO, String.valueOf(isAnagramStrings("abc abcdef mom abcdefgh", "bca abcefd abcdefgh mo")));
 
 	}
 

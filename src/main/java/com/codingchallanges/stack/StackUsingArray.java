@@ -1,6 +1,9 @@
 package com.codingchallanges.stack;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class StackUsingArray {
+	private static final System.Logger LOGGER = System.getLogger(StackUsingArray.class.getName());
 
 	private final int[] array = new int[5];
 	
@@ -50,63 +53,63 @@ public class StackUsingArray {
 		
 		StackUsingArray stack = new StackUsingArray();
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(1);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(2);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(2);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(3);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
 		stack.push(4);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(5);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 		stack.push(6);
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 
-		System.out.println(stack.pop());
+		LOGGER.log(INFO, String.valueOf(stack.pop()));
 		
-		System.out.println(stack.peek());
+		LOGGER.log(INFO, String.valueOf(stack.peek()));
 		
 	}
 

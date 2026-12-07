@@ -4,7 +4,10 @@ import com.codingchallanges.tree.binarytree.TreeNode;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class BalancedTreeNode extends TreeNode<Integer> {
+    private static final System.Logger LOGGER = System.getLogger(BalancedTreeNode.class.getName());
 
     public int balanceFactor;
 
@@ -103,24 +106,24 @@ public class BalancedTreeNode extends TreeNode<Integer> {
 
         BalancedTreeNode binarySearchTree = SortedArrayToTree.sortedArrayToBST(sortedArray);
 
-        System.out.println("Print in Level Order");
-        System.out.println(binarySearchTree);
+        LOGGER.log(INFO, "Print in Level Order");
+        LOGGER.log(INFO, String.valueOf(binarySearchTree));
 
-        System.out.println("Insert 99");
+        LOGGER.log(INFO, "Insert 99");
         binarySearchTree.insert(99);
-        System.out.println(binarySearchTree);
+        LOGGER.log(INFO, String.valueOf(binarySearchTree));
 
 
-        System.out.println("Delete 9");
+        LOGGER.log(INFO, "Delete 9");
         binarySearchTree.delete(9);
-        System.out.println(binarySearchTree);
+        LOGGER.log(INFO, String.valueOf(binarySearchTree));
 
-        System.out.println("Inorder traversal of BST always produces sorted output");
-        System.out.println("Inorder: " + binarySearchTree.inorderTraversal());
+        LOGGER.log(INFO, "Inorder traversal of BST always produces sorted output");
+        LOGGER.log(INFO, "Inorder: " + binarySearchTree.inorderTraversal());
 
 
-        System.out.println("Min: " + binarySearchTree.min());
-        System.out.println("Mix: " + binarySearchTree.max());
+        LOGGER.log(INFO, "Min: " + binarySearchTree.min());
+        LOGGER.log(INFO, "Mix: " + binarySearchTree.max());
 
 //		System.out.println("Serialize: " + binarySearchTree.serialize());
 //		System.out.println("Deserialize: " + binarySearchTree.deserialize(binarySearchTree.serialize()));

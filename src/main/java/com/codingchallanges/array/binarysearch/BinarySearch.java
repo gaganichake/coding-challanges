@@ -1,5 +1,7 @@
 package com.codingchallanges.array.binarysearch;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Binary Search is a Divide and Conquer algorithm
  * Condition: The array must already be a sorted array.
@@ -9,6 +11,7 @@ package com.codingchallanges.array.binarysearch;
  * Space complexity: O(1)
  */
 public class BinarySearch {
+	private static final System.Logger LOGGER = System.getLogger(BinarySearch.class.getName());
 
 	/*
 	 * Recursive method
@@ -83,11 +86,11 @@ public class BinarySearch {
 
 		int key = 7;
 
-		System.out.println(binarySearchRecursive(array, 0, array.length - 1, key));
+		LOGGER.log(INFO, String.valueOf(binarySearchRecursive(array, 0, array.length - 1, key)));
 
-		System.out.println(binarySearchWhile(array, key));
+		LOGGER.log(INFO, String.valueOf(binarySearchWhile(array, key)));
 
-		System.out.println(binarySearchIterative(array, key));
+		LOGGER.log(INFO, String.valueOf(binarySearchIterative(array, key)));
 
 	}
 }

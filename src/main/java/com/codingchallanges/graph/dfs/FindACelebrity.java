@@ -2,10 +2,13 @@ package com.codingchallanges.graph.dfs;
 
 import java.util.HashMap;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://leetcode.com/problems/find-the-celebrity/
  */
 public class FindACelebrity {
+	private static final System.Logger LOGGER = System.getLogger(FindACelebrity.class.getName());
 
 	// A Matrix representation of graph
 	private static final HashMap<Integer, Integer> edges = new HashMap<>();
@@ -48,7 +51,7 @@ public class FindACelebrity {
 		edges.put(3, 4);
 		edges.put(4, 2);
 
-		System.out.println(findCelebrity(4));
+		LOGGER.log(INFO, String.valueOf(findCelebrity(4)));
 
 	}
 

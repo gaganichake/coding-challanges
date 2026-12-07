@@ -1,11 +1,14 @@
 package com.codingchallanges.linkedlist;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.hackerrank.com/challenges/detect-whether-a-linked-list-contains-a-cycle/problem
  *
  * Detect a cycle in a linked list. Note that the head pointer may be 'null' if the list is empty.
  */
 public class HasCycle {
+	private static final System.Logger LOGGER = System.getLogger(HasCycle.class.getName());
 
 	/*
 	 * Find duplicate Object (not value) using Single Pointer.
@@ -70,8 +73,8 @@ public class HasCycle {
 
 		head.next.next = head;
 
-		System.out.println(hasCycleSinglePointer(head));
+		LOGGER.log(INFO, String.valueOf(hasCycleSinglePointer(head)));
 
-		System.out.println(hasCycleTwoPointers(head));
+		LOGGER.log(INFO, String.valueOf(hasCycleTwoPointers(head)));
 	}
 }

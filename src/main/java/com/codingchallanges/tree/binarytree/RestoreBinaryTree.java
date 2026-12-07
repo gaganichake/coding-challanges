@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 /*
  * restoreBinaryTree
  * 
@@ -36,6 +38,7 @@ import java.util.stream.Collectors;
 
 //Solution credit: https://medium.com/@harycane/construct-binary-tree-from-preorder-and-inorder-traversal-2b6797cd209d
 public class RestoreBinaryTree {
+	private static final System.Logger LOGGER = System.getLogger(RestoreBinaryTree.class.getName());
 
 	TreeNode<Integer> solution(int[] inorder, int[] preorder) {
 
@@ -69,7 +72,7 @@ public class RestoreBinaryTree {
 		if (node == null)
 			return;
 		printInorder(node.left);
-		System.out.print(node.value + " ");
+		LOGGER.log(DEBUG, () -> String.valueOf(node.value));
 		printInorder(node.right);
 	}
 

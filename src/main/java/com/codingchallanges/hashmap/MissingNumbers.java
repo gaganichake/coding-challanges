@@ -2,7 +2,11 @@ package com.codingchallanges.hashmap;
 
 import java.util.Scanner;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
+
 public class MissingNumbers {
+    private static final System.Logger LOGGER = System.getLogger(MissingNumbers.class.getName());
 
     static void missingNumbers(int[] arr, int[] brr) {
         int min = findMin(brr);
@@ -28,13 +32,14 @@ public class MissingNumbers {
 
 
         // Now all the indexes with value > 0 are those who are actually missing.
+        StringBuilder output = new StringBuilder();
         for (int i = 0; i < 100; i++) {
             if (occurrence[i] > 0) {
                 index = i + min;
-                System.out.print(index + " ");
+                output.append(index).append(" ");
             }
         }
-        System.out.println();
+        LOGGER.log(DEBUG, output::toString);
     }
 
     private static int findMin(int[] brr) {

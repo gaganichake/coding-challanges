@@ -1,5 +1,7 @@
 package com.codingchallanges.array.twopointers;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Given a string s, return true if the s can be palindrome after deleting at
  * most one character from it.
@@ -16,6 +18,7 @@ package com.codingchallanges.array.twopointers;
  * is a palindrome.
  */
 public class MakePalindrome {
+	private static final System.Logger LOGGER = System.getLogger(MakePalindrome.class.getName());
 
 	//Approach #1: Brute force
 //	public static int makePalindromeBruteForce(String s) {
@@ -59,13 +62,13 @@ public class MakePalindrome {
 
 	public static void main(String[] args) {
 
-		System.out.println("Removing character at this index will make the String Palindrome:");
-		System.out.println(makePalindrome("p"));
-		System.out.println(makePalindrome("ab"));
-		System.out.println(makePalindrome("aba"));
-		System.out.println(makePalindrome("abba"));
-		System.out.println(makePalindrome("abca"));
-		System.out.println(makePalindrome("abcdef"));
+		LOGGER.log(INFO, "Removing character at this index will make the String Palindrome:");
+		LOGGER.log(INFO, String.valueOf(makePalindrome("p")));
+		LOGGER.log(INFO, String.valueOf(makePalindrome("ab")));
+		LOGGER.log(INFO, String.valueOf(makePalindrome("aba")));
+		LOGGER.log(INFO, String.valueOf(makePalindrome("abba")));
+		LOGGER.log(INFO, String.valueOf(makePalindrome("abca")));
+		LOGGER.log(INFO, String.valueOf(makePalindrome("abcdef")));
 	}
 
 }

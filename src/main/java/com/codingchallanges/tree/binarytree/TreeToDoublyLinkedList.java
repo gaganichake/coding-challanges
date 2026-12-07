@@ -2,7 +2,10 @@ package com.codingchallanges.tree.binarytree;
 
 import java.util.Objects;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class TreeToDoublyLinkedList {
+	private static final System.Logger LOGGER = System.getLogger(TreeToDoublyLinkedList.class.getName());
 
 	// Definition of a Doubly LinkedList
 	private static TreeNode<Integer> head = null;
@@ -62,17 +65,18 @@ public class TreeToDoublyLinkedList {
 
 		TraversalLevelOrder<Integer> printLevelOrder =  new TraversalLevelOrder<>();
 		printLevelOrder.printLevelOrder(t);
-		System.out.println();
 		
 		treeToDoublyLinkedList(t);
 		
-		System.out.println("Print LinkedList");
+		LOGGER.log(INFO, "Print LinkedList");
+		StringBuilder output = new StringBuilder();
 		while(!Objects.equals(head.value, tail.value)) {
 			
-			System.out.print(head.value + " -> ");
+			output.append(head.value).append(" -> ");
 			head = head.right;
 		}
-		System.out.print(tail.value);
+		output.append(tail.value);
+		LOGGER.log(INFO, output.toString());
 	}
 
 }

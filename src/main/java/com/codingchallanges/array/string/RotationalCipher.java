@@ -1,5 +1,7 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Rotational Cipher
  * <p>
@@ -42,6 +44,7 @@ package com.codingchallanges.array.string;
  * output = nopqrstuvwxyzABCDEFGHIJKLM9012345678
  */
 public class RotationalCipher {
+	private static final System.Logger LOGGER = System.getLogger(RotationalCipher.class.getName());
 
 	private static String rotationalCipher(String s, int rotation) {
 
@@ -67,13 +70,13 @@ public class RotationalCipher {
 
 	private static char nextAlphabet(int ch, int rotation) {
 
-		rotation = rotation % 26;
+		rotation = rotation % 26; // The alphabet repeats after every 26 rotations
 
 		if (Character.isLowerCase(ch)) {
 			ch += rotation;
 			if (ch > 'z') ch -= 26;
 		} else {
-			ch +=rotation;
+			ch += rotation;
 			if (ch > 'Z') ch -= 26;
 		}
 
@@ -82,20 +85,22 @@ public class RotationalCipher {
 
 	private static char nextDigit(int ch, int rotation) {
 
-		rotation = rotation % 10;
+		rotation = rotation % 10; // The number repeats after every 10 rotations
 
 		int digit = Character.getNumericValue(ch);
-		digit += rotation;
-		if (digit > 9) digit -= 10;
 
-		return String.valueOf(digit).charAt(0);
+		digit += rotation;
+
+		digit = digit % 10; // if the digit exceeds 9, wrap around to 0
+
+		return Character.forDigit(digit, 10);
 	}
 
 	public static void main(String[] args) {
 
-		System.out.println(rotationalCipher("Zebra-493?", 3)); // expected = "Cheud-726?";
-		System.out.println(rotationalCipher("All-convoYs-9-be:Alert1.", 4)); // expected = "Epp-gsrzsCw-3-fi:Epivx5.";
-		System.out.println(rotationalCipher("abcdZXYzxy-999.@", 200)); // expected = "stuvRPQrpq-999.@";
+		LOGGER.log(INFO, String.valueOf(rotationalCipher("Zebra-493?", 3))); // expected "Cheud-726?"
+		LOGGER.log(INFO, String.valueOf(rotationalCipher("All-convoYs-9-be:Alert1.", 4))); // expected "Epp-gsrzsCw-3-fi:Epivx5."
+		LOGGER.log(INFO, String.valueOf(rotationalCipher("abcdZXYzxy-999.@", 200))); // expected "stuvRPQrpq-999.@"
 	}
 
 }

@@ -2,6 +2,9 @@ package com.codingchallanges.array.histogram;
 
 import java.util.Stack;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * histogramSquareArea
  * <p>
@@ -11,6 +14,7 @@ import java.util.Stack;
  * <a href="https://www.geeksforgeeks.org/largest-rectangle-under-histogram/">largest-rectangle-under-histogram</a>
  */
 public class LargestRectangleArea {
+    private static final System.Logger LOGGER = System.getLogger(LargestRectangleArea.class.getName());
 
     // The function to find the maximum rectangular area under given
     // histogram with n bars
@@ -47,7 +51,7 @@ public class LargestRectangleArea {
                 if (max_area < area_with_top)
                     max_area = area_with_top;
             }
-            System.out.println(s + ", i = " + i + ", top = " + top);
+            LOGGER.log(DEBUG, String.valueOf(s + ", i = " + i + ", top = " + top));
         }
         // Now pop the remaining bars from stack and calculate area with every
         // popped bar as the smallest bar
@@ -95,8 +99,8 @@ public class LargestRectangleArea {
         int[] hist2 = {1,8,6,2,5,4,8,3,7};
 
         // Expected output 4 x 4 = 16
-        System.out.println("RectangleArea = " + largestRectangleArea(hist2));
-        System.out.println("RectangleArea = " + largestRectangleArea2(hist2));
+        LOGGER.log(INFO, "RectangleArea = " + largestRectangleArea(hist2));
+        LOGGER.log(INFO, "RectangleArea = " + largestRectangleArea2(hist2));
 
     }
 

@@ -5,6 +5,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
 Facebook Coding challenge, Jan 18, 2022
 
@@ -15,14 +18,15 @@ Facebook Coding challenge, Jan 18, 2022
     * Example 2: [0, -1, 0] result in false
  */
 public class PythagorasNumbers {
+    private static final System.Logger LOGGER = System.getLogger(PythagorasNumbers.class.getName());
 
     public static void main(String[] arg) {
 
         int[] sampleArray1 = {3, -1, 2, 4, 5, 6};
-        System.out.println(isPythagorasNumbers(sampleArray1));
+        LOGGER.log(INFO, String.valueOf(isPythagorasNumbers(sampleArray1)));
 
         int[] sampleArray2 = {0, -1, 0};
-        System.out.println(isPythagorasNumbers(sampleArray2));
+        LOGGER.log(INFO, String.valueOf(isPythagorasNumbers(sampleArray2)));
     }
 
     private static boolean isPythagorasNumbers(int[] numbers){
@@ -34,7 +38,7 @@ public class PythagorasNumbers {
             set.add(numbers[i]);
         }
 
-        System.out.println(set);
+        LOGGER.log(DEBUG, () -> String.valueOf(set));
 
         for(int i = 0; i < numbers.length; i++){
 

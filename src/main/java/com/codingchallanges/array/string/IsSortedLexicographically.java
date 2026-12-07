@@ -1,6 +1,9 @@
 package com.codingchallanges.array.string;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class IsSortedLexicographically {
+	private static final System.Logger LOGGER = System.getLogger(IsSortedLexicographically.class.getName());
 
 	public static void main(String[] args) {
 
@@ -13,7 +16,7 @@ public class IsSortedLexicographically {
 //		String[] words = {"app", "apple"};
 		String[] words = {"abcdef", "gh"};
 
-		System.out.println(isSortedLexicographically(words));
+		LOGGER.log(INFO, String.valueOf(isSortedLexicographically(words)));
 
 	}
 

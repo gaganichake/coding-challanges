@@ -1,5 +1,8 @@
 package com.codingchallanges.array.twopointers;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * checkPalindrome
  * <p>
@@ -28,6 +31,7 @@ package com.codingchallanges.array.twopointers;
  * to reverse the underling string and return a new one.
  */
 public class Palindrome {
+	private static final System.Logger LOGGER = System.getLogger(Palindrome.class.getName());
 
 	/*
 	 * When input is case sensitive (version 1)
@@ -178,7 +182,7 @@ public class Palindrome {
 			while(low < high && !Character.isLetter(s.charAt(low)) && !Character.isDigit(s.charAt(low))) low++;// Ignoring any special characters and numbers
 			while(low < high && !Character.isLetter(s.charAt(high)) && !Character.isDigit(s.charAt(high))) high--;// Ignoring any special characters and numbers
 
-			System.out.println(s.charAt(low) + " - " + s.charAt(high));
+			LOGGER.log(DEBUG, String.valueOf(s.charAt(low) + " - " + s.charAt(high)));
 
 			if (Character.toLowerCase(s.charAt(low++)) != Character.toLowerCase(s.charAt(high--)))// Case insensitive comparison
 				return false;
@@ -191,18 +195,18 @@ public class Palindrome {
 	public static void main(String[] args) {
 
 //        System.out.println(isPalindromeIgnoreCaseNumberSpecialChar(null));
-		System.out.println("p ->" + isPalindromeIgnoreCaseNumberSpecialChar("p"));
-		System.out.println("ab ->" + isPalindromeIgnoreCaseNumberSpecialChar("ab"));
-		System.out.println("aba ->" + isPalindromeIgnoreCaseNumberSpecialChar("aba"));
-		System.out.println("abba ->" + isPalindromeIgnoreCaseNumberSpecialChar("abba"));
-		System.out.println("abBa ->" + isPalindromeIgnoreCaseNumberSpecialChar("abBa"));
-		System.out.println("abCa ->" + isPalindromeIgnoreCaseNumberSpecialChar("abCa"));
-		System.out.println("     bm m ->" + isPalindromeIgnoreCaseNumberSpecialChar("     bm m"));
-		System.out.println("Borro or Rob? ->" + isPalindromeIgnoreCaseNumberSpecialChar("Borro or Rob?"));
-		System.out.println("M  m   bm m ->" + isPalindromeIgnoreCaseNumberSpecialChar("M  m   bm m"));
-		System.out.println("., ->" + isPalindromeIgnoreCaseNumberSpecialChar(".,"));
-		System.out.println("0P ->" + isPalindromeIgnoreCaseNumberSpecialChar("0P"));
-		System.out.println("ab2a ->" + isPalindromeIgnoreCaseNumberSpecialChar("ab2a"));
+		LOGGER.log(INFO, "p ->" + isPalindromeIgnoreCaseNumberSpecialChar("p"));
+		LOGGER.log(INFO, "ab ->" + isPalindromeIgnoreCaseNumberSpecialChar("ab"));
+		LOGGER.log(INFO, "aba ->" + isPalindromeIgnoreCaseNumberSpecialChar("aba"));
+		LOGGER.log(INFO, "abba ->" + isPalindromeIgnoreCaseNumberSpecialChar("abba"));
+		LOGGER.log(INFO, "abBa ->" + isPalindromeIgnoreCaseNumberSpecialChar("abBa"));
+		LOGGER.log(INFO, "abCa ->" + isPalindromeIgnoreCaseNumberSpecialChar("abCa"));
+		LOGGER.log(INFO, "     bm m ->" + isPalindromeIgnoreCaseNumberSpecialChar("     bm m"));
+		LOGGER.log(INFO, "Borro or Rob? ->" + isPalindromeIgnoreCaseNumberSpecialChar("Borro or Rob?"));
+		LOGGER.log(INFO, "M  m   bm m ->" + isPalindromeIgnoreCaseNumberSpecialChar("M  m   bm m"));
+		LOGGER.log(INFO, "., ->" + isPalindromeIgnoreCaseNumberSpecialChar(".,"));
+		LOGGER.log(INFO, "0P ->" + isPalindromeIgnoreCaseNumberSpecialChar("0P"));
+		LOGGER.log(INFO, "ab2a ->" + isPalindromeIgnoreCaseNumberSpecialChar("ab2a"));
 	}
 
 }

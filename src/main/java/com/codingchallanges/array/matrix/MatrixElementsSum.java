@@ -1,5 +1,7 @@
 package com.codingchallanges.array.matrix;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * matrixElementsSum
  * <p>
@@ -16,6 +18,7 @@ package com.codingchallanges.array.matrix;
  * the CodeBots (ie: add up all the values that don't appear below a 0).
  */
 public class MatrixElementsSum {
+	private static final System.Logger LOGGER = System.getLogger(MatrixElementsSum.class.getName());
 
 	//It is very easy if I just traverse column wise instead of row wise.
 	private static int matrixElementsSum(int[][] matrix) {
@@ -56,7 +59,7 @@ public class MatrixElementsSum {
 				{2, 0, 3, 3}
 		};
 //		Expected Output: 1 + 5 + 1 + 2 = 9
-		System.out.println(matrixElementsSum(matrix_1));
+		LOGGER.log(INFO, String.valueOf(matrixElementsSum(matrix_1)));
 
 		int[][] matrix_2 = {
 				{1, 1, 1, 0},
@@ -64,7 +67,7 @@ public class MatrixElementsSum {
 				{2, 1, 3, 10}
 		};
 		//Expected Output: 1 + 1 + 1 + 5 + 1 = 9
-		System.out.println(matrixElementsSum(matrix_2));
+		LOGGER.log(INFO, String.valueOf(matrixElementsSum(matrix_2)));
 	}
 
 }

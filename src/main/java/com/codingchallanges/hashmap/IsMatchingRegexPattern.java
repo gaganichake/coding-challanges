@@ -1,5 +1,7 @@
 package com.codingchallanges.hashmap;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
 Asked in Caterpillar interview on Nov 21, 2024
 
@@ -40,15 +42,16 @@ Output: true
 Found: https://leetcode.com/problems/wildcard-matching/description/
  */
 public class IsMatchingRegexPattern {
+    private static final System.Logger LOGGER = System.getLogger(IsMatchingRegexPattern.class.getName());
 
     public static void main(String[] args) {
 
-        System.out.println(matchPattern("aa", "a")); // false
-        System.out.println(matchPattern("aa", "*")); // true
-        System.out.println(matchPattern("aaa", "*a")); // true
-        System.out.println(matchPattern("aaa", "*c")); // false
-        System.out.println(matchPattern("cb", "?a")); // false
-        System.out.println(matchPattern("cb", "?b")); // true
+        LOGGER.log(INFO, String.valueOf(matchPattern("aa", "a"))); // false
+        LOGGER.log(INFO, String.valueOf(matchPattern("aa", "*"))); // true
+        LOGGER.log(INFO, String.valueOf(matchPattern("aaa", "*a"))); // true
+        LOGGER.log(INFO, String.valueOf(matchPattern("aaa", "*c"))); // false
+        LOGGER.log(INFO, String.valueOf(matchPattern("cb", "?a"))); // false
+        LOGGER.log(INFO, String.valueOf(matchPattern("cb", "?b"))); // true
     }
 
     private static boolean matchPattern(String s, String p) {

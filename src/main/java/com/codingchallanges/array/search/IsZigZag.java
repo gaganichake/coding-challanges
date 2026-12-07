@@ -2,6 +2,8 @@ package com.codingchallanges.array.search;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Is ZigZag
  * <p>
@@ -11,6 +13,7 @@ import java.util.Arrays;
  * otherwise set 0
  */
 public class IsZigZag {
+	private static final System.Logger LOGGER = System.getLogger(IsZigZag.class.getName());
 
 	public static int[] isZigZag(int[] numbers) {
 
@@ -35,7 +38,7 @@ public class IsZigZag {
 
 		int[] a = {1, 2, 1, 3, 4};
 
-		System.out.println(Arrays.toString(isZigZag(a)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(isZigZag(a))));
 
 	}
 

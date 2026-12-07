@@ -1,9 +1,12 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/integer-to-english-words/">integer-to-english-words</a>
  */
 public class NumberToWords {
+	private static final System.Logger LOGGER = System.getLogger(NumberToWords.class.getName());
 
 	public static String one(int num) {
 
@@ -152,7 +155,7 @@ public class NumberToWords {
 	}
 
 	public static void main(String[] args) {
-		System.out.println(numberToWords(456432356));
+		LOGGER.log(INFO, String.valueOf(numberToWords(456432356)));
 
 	}
 }

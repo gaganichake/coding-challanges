@@ -2,6 +2,8 @@ package com.codingchallanges.tree.heap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Given an array of unique integers with elements ranging from
  * 1 to 10^6 and length between 1 and 1000, we need to create a Java method prefixMedian().
@@ -14,6 +16,8 @@ import java.util.*;
  * For example, consider an input array {1, 9, 2, 8, 3}. The output of your method should be {1, 1, 2, 2, 3}.
  */
 public class PrefixMedian {
+    private static final System.Logger LOGGER = System.getLogger(PrefixMedian.class.getName());
+
     public static int[] prefixMedian(int[] arr) {
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
         PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Comparator.reverseOrder());
@@ -47,6 +51,6 @@ public class PrefixMedian {
         int[] arr = {1, 9, 2, 8, 3};
         int[] medians = prefixMedian(arr);
 
-        System.out.println("Final Medians Array: " + Arrays.toString(medians));
+        LOGGER.log(INFO, "Final Medians Array: " + Arrays.toString(medians));
     }
 }

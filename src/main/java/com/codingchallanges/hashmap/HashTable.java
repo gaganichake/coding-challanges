@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.LinkedList;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /* Implement HashTable
  *
  * Approach I: Using Array - Array size must be large enough to accommodate unique hashes.
@@ -10,6 +12,7 @@ import java.util.LinkedList;
  */
 
 public class HashTable<K, V> {
+	private static final System.Logger LOGGER = System.getLogger(HashTable.class.getName());
 
 	private final int MAX_SIZE = 1000;
 
@@ -92,12 +95,12 @@ public class HashTable<K, V> {
 			hashtable.put("Key"+i, i);
 		}
 
-		System.out.println("ZIP code for Peoria: " + hashtable.get("Peoria"));
-		System.out.println("ZIP code for Moline: " + hashtable.get("Moline"));
-		System.out.println("ZIP code for Key0: " + hashtable.get("Key0"));
-		System.out.println("ZIP code for Key50: " + hashtable.get("Key50"));
-		System.out.println("ZIP code for Key199: " + hashtable.get("Key199"));
-		System.out.println("ZIP code for Key222: " + hashtable.get("Key222"));// This key does not exist
+		LOGGER.log(INFO, "ZIP code for Peoria: " + hashtable.get("Peoria"));
+		LOGGER.log(INFO, "ZIP code for Moline: " + hashtable.get("Moline"));
+		LOGGER.log(INFO, "ZIP code for Key0: " + hashtable.get("Key0"));
+		LOGGER.log(INFO, "ZIP code for Key50: " + hashtable.get("Key50"));
+		LOGGER.log(INFO, "ZIP code for Key199: " + hashtable.get("Key199"));
+		LOGGER.log(INFO, "ZIP code for Key222: " + hashtable.get("Key222"));// This key does not exist
 	}
 
 }

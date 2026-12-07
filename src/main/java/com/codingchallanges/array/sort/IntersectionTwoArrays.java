@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/intersection-of-two-arrays/">intersection-of-two-arrays</a>
  * <p>
@@ -20,6 +22,7 @@ import java.util.stream.Collectors;
  * Explanation: [4,9] is also accepted.
  */
 public class IntersectionTwoArrays {
+	private static final System.Logger LOGGER = System.getLogger(IntersectionTwoArrays.class.getName());
 
 	public static int[] intersection(int[] nums1, int[] nums2) {
 
@@ -51,7 +54,7 @@ public class IntersectionTwoArrays {
 		int[] nums1 = {4,9,5};
 		int[] nums2 = {9,4,9,8,4};
 
-		System.out.println(Arrays.toString(intersection(nums1, nums2)));
+		LOGGER.log(INFO, String.valueOf(Arrays.toString(intersection(nums1, nums2))));
 
 	}
 

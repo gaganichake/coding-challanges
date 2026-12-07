@@ -1,5 +1,7 @@
 package com.codingchallanges.array.matrix;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * US Bank, December 2024
  * Problem Statement:
@@ -44,14 +46,15 @@ package com.codingchallanges.array.matrix;
  */
 
 public class DiagonalSum {
+   private static final System.Logger LOGGER = System.getLogger(DiagonalSum.class.getName());
 
    public static void main(String[] arg) {
 
        int[][] input1 = {{4,  2, 3}, {4,  2,  8}, {10, 6,  9}};
        int[][] input2 = {{4,  2, 5}, {4,  2,  8}, {10, 6,  9}};
 
-       System.out.println("input1 = " + isDiagonalsSumEqual(input1));
-       System.out.println("input2 = " + isDiagonalsSumEqual(input2));
+       LOGGER.log(INFO, "input1 = " + isDiagonalsSumEqual(input1));
+       LOGGER.log(INFO, "input2 = " + isDiagonalsSumEqual(input2));
 
    }
 

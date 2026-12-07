@@ -1,5 +1,7 @@
 package com.codingchallanges.array.twopointers;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * Amazon practice question
  * <p>
@@ -25,6 +27,7 @@ package com.codingchallanges.array.twopointers;
  * Solution credit: <a href="https://www.geeksforgeeks.org/trapping-rain-water/">trapping-rain-water</a>
  */
 public class WaterFallArea {
+	private static final System.Logger LOGGER = System.getLogger(WaterFallArea.class.getName());
 
 	public static int waterFallArea(int[] array) {
 		
@@ -56,6 +59,6 @@ public class WaterFallArea {
 		// [ 1 2 3 1 2 4 1 2 1 ] -> [ 1 2 3 3 3 4 2 2 1 ]
 
 		int[] array = {1, 2, 3, 1, 2, 4, 1, 2, 1};
-		System.out.print(waterFallArea(array));
+		LOGGER.log(INFO, String.valueOf(waterFallArea(array)));
 	}
 }

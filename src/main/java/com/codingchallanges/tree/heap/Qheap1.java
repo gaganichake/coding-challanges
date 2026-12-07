@@ -3,8 +3,11 @@ package com.codingchallanges.tree.heap;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 // Facebook
 public class Qheap1 {
+    private static final System.Logger LOGGER = System.getLogger(Qheap1.class.getName());
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -27,7 +30,7 @@ public class Qheap1 {
                 pq.remove(Integer.parseInt(line[1]));
                 break;
             case 3:
-                System.out.println(pq.peek());
+                LOGGER.log(DEBUG, () -> String.valueOf(pq.peek()));
         }
     }
 }

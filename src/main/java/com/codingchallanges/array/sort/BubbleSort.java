@@ -4,10 +4,14 @@ import com.codingchallanges.array.Utility;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://www.youtube.com/watch?v=6Gv8vg0kcHc">BubbleSort</a>
  */
 public class BubbleSort {
+	private static final System.Logger LOGGER = System.getLogger(BubbleSort.class.getName());
 
 	/*
 	 * Time complexity: O(n x n)
@@ -30,7 +34,7 @@ public class BubbleSort {
 					Utility.swap(array, i, i+1);
 				}
 			}
-			System.out.println("> " + Arrays.toString(array));
+			LOGGER.log(DEBUG, () -> "> " + Arrays.toString(array));
 		}
 		return array;
 	}
@@ -63,7 +67,7 @@ public class BubbleSort {
 				}
 			}
 			unsortedLength--;
-			System.out.println("> " + Arrays.toString((array)));
+			LOGGER.log(DEBUG, () -> "> " + Arrays.toString((array)));
 		}
 		return array;
 	}
@@ -72,9 +76,9 @@ public class BubbleSort {
 
 		int[] array = {3, 15, 5, 20, 8, 2, 1};
 
-		System.out.println("Before: " + Arrays.toString((array)));
+		LOGGER.log(INFO, "Before: " + Arrays.toString((array)));
 
-		System.out.println("After: " + Arrays.toString(bubbleSort2(array)));
+		LOGGER.log(INFO, "After: " + Arrays.toString(bubbleSort2(array)));
 
 	}
 

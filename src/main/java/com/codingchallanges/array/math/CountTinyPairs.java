@@ -1,5 +1,7 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * countTinyPairs
  * <p>
@@ -15,6 +17,7 @@ package com.codingchallanges.array.math;
  * during the simultaneous iteration through a and b.
  */
 public class CountTinyPairs {
+	private static final System.Logger LOGGER = System.getLogger(CountTinyPairs.class.getName());
 
 	static int countTinyPairs(int[] a, int[] b, int k) {
 
@@ -38,7 +41,7 @@ public class CountTinyPairs {
 		int k = 31;
 
 		// Expected output 2
-		System.out.println(countTinyPairs(a, b, k));
+		LOGGER.log(INFO, String.valueOf(countTinyPairs(a, b, k)));
 	}
 
 }

@@ -9,7 +9,10 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class QuickestWayUpSnakesAndLadders {
+	private static final System.Logger LOGGER = System.getLogger(QuickestWayUpSnakesAndLadders.class.getName());
 
 	/*
 	 * Snakes and Ladders problem.
@@ -123,9 +126,9 @@ public class QuickestWayUpSnakesAndLadders {
 			cube++;
 		}
 
-		System.out.println(graph);
+		LOGGER.log(INFO, String.valueOf(graph));
 
 		int destination = 100;
-		System.out.println("Shortest distance from node 1 to node 100 is " + quickestWayUp(graph, ladders, snakers, destination));
+		LOGGER.log(INFO, "Shortest distance from node 1 to node 100 is " + quickestWayUp(graph, ladders, snakers, destination));
 	}
 }

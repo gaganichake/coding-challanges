@@ -1,11 +1,14 @@
 package com.codingchallanges.tree.tries;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.geeksforgeeks.org/boggle-find-possible-words-board-characters/
  * http://anthonybarranco.com/blog/programming-boggle-algorithm/
  * https://blog.niallconnaughton.com/2015/12/10/solving-boggle-boards-at-scale/
  */
 public class BoggleBoards {
+	private static final System.Logger LOGGER = System.getLogger(BoggleBoards.class.getName());
 
 	// Let the given dictionary be following
     static final String[] dictionary = { "GEEKS", "FOR", "QUIZ", "GUQ", "EE" };
@@ -21,7 +24,7 @@ public class BoggleBoards {
 
 		char[][] boggle = { { 'G', 'I', 'Z' }, { 'U', 'E', 'K' }, { 'Q', 'S', 'E' } };
 
-		System.out.println("Following words of dictionary are present");
+		LOGGER.log(INFO, "Following words of dictionary are present");
 		findWords(boggle);
 	}
 

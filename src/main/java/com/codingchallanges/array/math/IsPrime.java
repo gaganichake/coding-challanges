@@ -1,6 +1,9 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class IsPrime {
+	private static final System.Logger LOGGER = System.getLogger(IsPrime.class.getName());
 
 	// n is a prime number if it is not divisible by any number BETWEEN 1 and n (i.e. 2 though n-1)
 	// 0 and 1 are not prime
@@ -39,26 +42,26 @@ public class IsPrime {
 
 	public static void main(String[] args) {
 
-		System.out.println("n = -10 -> result = " + isPrimeOptimized(-10));
-		System.out.println("n = -1 -> result = " + isPrimeOptimized(-1));
-		System.out.println("n = 0 -> result = " + isPrimeOptimized(0));
-		System.out.println("n = 1 -> result = " + isPrimeOptimized(1));
-		System.out.println("n = 2 -> result = " + isPrimeOptimized(2));
-		System.out.println("n = 3 -> result = " + isPrimeOptimized(3));
-		System.out.println("n = 4 -> result = " + isPrimeOptimized(4));
-		System.out.println("n = 5 -> result = " + isPrimeOptimized(5));
-		System.out.println("n = 6 -> result = " + isPrimeOptimized(6));
-		System.out.println("n = 7 -> result = " + isPrimeOptimized(7));
-		System.out.println("n = 8 -> result = " + isPrimeOptimized(8));
-		System.out.println("n = 9 -> result = " + isPrimeOptimized(9));
-		System.out.println("n = 10 -> result = " + isPrimeOptimized(10));
-		System.out.println("n = 11 -> result = " + isPrimeOptimized(11));
-		System.out.println("n = 12 -> result = " + isPrimeOptimized(12));
-		System.out.println("n = 13 -> result = " + isPrimeOptimized(13));
-		System.out.println("n = 14 -> result = " + isPrimeOptimized(14));
-		System.out.println("n = 15 -> result = " + isPrimeOptimized(15));
-		System.out.println("n = 16 -> result = " + isPrimeOptimized(16));
-		System.out.println("n = 17 -> result = " + isPrimeOptimized(17));
+		LOGGER.log(INFO, "n = -10 -> result = " + isPrimeOptimized(-10));
+		LOGGER.log(INFO, "n = -1 -> result = " + isPrimeOptimized(-1));
+		LOGGER.log(INFO, "n = 0 -> result = " + isPrimeOptimized(0));
+		LOGGER.log(INFO, "n = 1 -> result = " + isPrimeOptimized(1));
+		LOGGER.log(INFO, "n = 2 -> result = " + isPrimeOptimized(2));
+		LOGGER.log(INFO, "n = 3 -> result = " + isPrimeOptimized(3));
+		LOGGER.log(INFO, "n = 4 -> result = " + isPrimeOptimized(4));
+		LOGGER.log(INFO, "n = 5 -> result = " + isPrimeOptimized(5));
+		LOGGER.log(INFO, "n = 6 -> result = " + isPrimeOptimized(6));
+		LOGGER.log(INFO, "n = 7 -> result = " + isPrimeOptimized(7));
+		LOGGER.log(INFO, "n = 8 -> result = " + isPrimeOptimized(8));
+		LOGGER.log(INFO, "n = 9 -> result = " + isPrimeOptimized(9));
+		LOGGER.log(INFO, "n = 10 -> result = " + isPrimeOptimized(10));
+		LOGGER.log(INFO, "n = 11 -> result = " + isPrimeOptimized(11));
+		LOGGER.log(INFO, "n = 12 -> result = " + isPrimeOptimized(12));
+		LOGGER.log(INFO, "n = 13 -> result = " + isPrimeOptimized(13));
+		LOGGER.log(INFO, "n = 14 -> result = " + isPrimeOptimized(14));
+		LOGGER.log(INFO, "n = 15 -> result = " + isPrimeOptimized(15));
+		LOGGER.log(INFO, "n = 16 -> result = " + isPrimeOptimized(16));
+		LOGGER.log(INFO, "n = 17 -> result = " + isPrimeOptimized(17));
 
 	}
 

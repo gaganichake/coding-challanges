@@ -3,6 +3,8 @@ package com.codingchallanges.recursion.sequence;
 import java.util.HashMap;
 import java.util.Map;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * The Fibonacci sequence begins with 0 and 1. These are the first and second terms, respectively.
  * After this, every element is the sum of the preceding elements.
@@ -12,6 +14,7 @@ import java.util.Map;
  * https://www.hackerrank.com/challenges/functional-programming-warmups-in-recursion---fibonacci-numbers/problem
  */
 public class Fibonacci {
+	private static final System.Logger LOGGER = System.getLogger(Fibonacci.class.getName());
 
 	public static int fibonacci(int n) {
 
@@ -38,6 +41,6 @@ public class Fibonacci {
 
 	public static void main(String[] args) {
 
-		System.out.println(fibonacciMemorize(10));
+		LOGGER.log(INFO, String.valueOf(fibonacciMemorize(10)));
 	}
 }

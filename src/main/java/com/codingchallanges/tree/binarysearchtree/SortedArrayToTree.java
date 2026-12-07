@@ -1,5 +1,7 @@
 package com.codingchallanges.tree.binarysearchtree;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /* 
  * Sorted array to Binary Search Tree
  * 
@@ -9,6 +11,7 @@ package com.codingchallanges.tree.binarysearchtree;
  * an algorithm to create a binary search tree with minimal height.
  */
 public class SortedArrayToTree {
+	private static final System.Logger LOGGER = System.getLogger(SortedArrayToTree.class.getName());
 
 	public static BalancedTreeNode sortedArrayToBST(int[] nums) {
 		
@@ -51,8 +54,8 @@ public class SortedArrayToTree {
 		
 		BalancedTreeNode binarySearchTree = sortedArrayToBST(sortedArray);
 
-		System.out.println("Print in Level Order");
-		System.out.println(binarySearchTree);
+		LOGGER.log(INFO, "Print in Level Order");
+		LOGGER.log(INFO, String.valueOf(binarySearchTree));
 	}
 	
 }

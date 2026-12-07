@@ -7,7 +7,11 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 public class CarRental {
+    private static final System.Logger LOGGER = System.getLogger(CarRental.class.getName());
 
     public static Boolean canScheduleAll(Collection<RentalTime> rentalTimes) {
 
@@ -17,12 +21,12 @@ public class CarRental {
 
         for(RentalTime time : rentalTimes) {
 
-            System.out.println(time.toString());
+            LOGGER.log(DEBUG, () -> String.valueOf(time.toString()));
             if(nonOverlyingTime.isEmpty() || nonOverlyingTime.getLast().getEnd().getTime() <= time.getStart().getTime()){
                 nonOverlyingTime.add(time);
             }
         }
-        System.out.println("non Overlying Time size = " + nonOverlyingTime.size());
+        LOGGER.log(DEBUG, () -> "non Overlying Time size = " + nonOverlyingTime.size());
         return nonOverlyingTime.size() == rentalTimes.size();
     }
 
@@ -36,7 +40,7 @@ public class CarRental {
         rentalTimes.add(new RentalTime(sdf.parse("03/05/2020 21:45"), sdf.parse("03/05/2020 23:00")));
         rentalTimes.add(new RentalTime(sdf.parse("03/05/2020 21:45"), sdf.parse("03/05/2020 22:00")));
 
-        System.out.println(CarRental.canScheduleAll(rentalTimes));
+        LOGGER.log(INFO, String.valueOf(CarRental.canScheduleAll(rentalTimes)));
     }
 }
 

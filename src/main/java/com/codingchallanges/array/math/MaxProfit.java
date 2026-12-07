@@ -1,5 +1,7 @@
 package com.codingchallanges.array.math;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /**
  * <a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/">best-time-to-buy-and-sell-stock</a>
  * <p>
@@ -20,6 +22,7 @@ package com.codingchallanges.array.math;
  * you sell.
  */
 public class MaxProfit {
+	private static final System.Logger LOGGER = System.getLogger(MaxProfit.class.getName());
 
 	// Approach 1: Brute Force (Two pass). Time: O(n*n)
     public static int maxProfit(int[] prices) {
@@ -78,7 +81,7 @@ public class MaxProfit {
 	public static void main(String[] args) {
 //		int[] prices = {7,1,5,3,6,4};
 		int[] prices = {7,6,4,3,1};
-		System.out.println(maxProfit2(prices));
+		LOGGER.log(INFO, String.valueOf(maxProfit2(prices)));
 
 	}
 

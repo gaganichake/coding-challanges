@@ -2,6 +2,8 @@ package com.codingchallanges.tree.heap;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * This is a Max Heap implementation using Array
  *
@@ -21,6 +23,7 @@ import java.util.Arrays;
  *       11[7]   10[8] 17[9]  9[10]  7[11]  6[12]  4[13]   2[14]
  */
 public class MaxHeap {
+	private static final System.Logger LOGGER = System.getLogger(MaxHeap.class.getName());
 
 	int capacity = 10;// Max size
 	int size = 0; // This is current size on the heap.
@@ -168,22 +171,22 @@ public class MaxHeap {
 		maxHeap.add(20);
 		maxHeap.add(17);
 
-		System.out.println(maxHeap);
+		LOGGER.log(INFO, String.valueOf(maxHeap));
 
 		maxHeap.add(8);
 
-		System.out.println(maxHeap);
+		LOGGER.log(INFO, String.valueOf(maxHeap));
 
 		maxHeap.poll();
 
-		System.out.println(maxHeap);
+		LOGGER.log(INFO, String.valueOf(maxHeap));
 
 		maxHeap.add(25);
 
-		System.out.println(maxHeap);
+		LOGGER.log(INFO, String.valueOf(maxHeap));
 
 		maxHeap.poll();
 
-		System.out.println(maxHeap);
+		LOGGER.log(INFO, String.valueOf(maxHeap));
 	}
 }

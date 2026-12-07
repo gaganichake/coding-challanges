@@ -2,6 +2,8 @@ package com.codingchallanges.prefixsum;
 
 import java.util.Arrays;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * houseRobber
  * 
@@ -22,6 +24,7 @@ import java.util.Arrays;
  * The optimal way to get the most money in one night is to rob the first and the third houses for a total of 2.
  */
 public class HouseRobber {
+	private static final System.Logger LOGGER = System.getLogger(HouseRobber.class.getName());
 
 	// Credit:
 	// https://github.com/edyluisrey/Codefights-Algorithms/blob/master/src/dynamicProgramming/HouseRobber.java
@@ -60,7 +63,7 @@ public class HouseRobber {
 	public static void main(String[] args) {
 		int[] nums = { 1, 2, 3, 4 };
 
-		System.out.println(houseRobber2(nums));
+		LOGGER.log(INFO, String.valueOf(houseRobber2(nums)));
 
 	}
 

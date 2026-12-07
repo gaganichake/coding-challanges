@@ -3,6 +3,8 @@ package com.codingchallanges.hashset;
 import java.util.HashSet;
 import java.util.Set;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * Amazon (AWS) job interview question - live coding challenge.
  *
@@ -10,6 +12,7 @@ import java.util.Set;
  * list of numbers occurring odd number of times in the array.
  */
 public class FindOddOccurrances {
+	private static final System.Logger LOGGER = System.getLogger(FindOddOccurrances.class.getName());
 
 	// Brute force approach
 	// Time complexity: O(n pow 2)
@@ -65,7 +68,7 @@ public class FindOddOccurrances {
 
 		int[] array = {1, 3, 2, 3, 2, 3};
 
-		System.out.println("Following number were found odd times: " + findOddOccurrence2(array));
+		LOGGER.log(INFO, "Following number were found odd times: " + findOddOccurrence2(array));
 	}
 
 }

@@ -2,6 +2,8 @@ package com.codingchallanges.hashmap;
 
 import java.util.*;
 
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * groupingDishes
  *
@@ -68,6 +70,7 @@ import java.util.*;
  *
  * */
 public class GroupingDishes {
+	private static final System.Logger LOGGER = System.getLogger(GroupingDishes.class.getName());
 
 	// Incomplete
 	static String[][] solution2(String[][] dishes) {
@@ -156,7 +159,7 @@ public class GroupingDishes {
 
 
 //		System.out.println(Utility.printArray(solution(dishes_1)));
-		System.out.println(Arrays.deepToString(solution(dishes_1)));
+		LOGGER.log(INFO, String.valueOf(Arrays.deepToString(solution(dishes_1))));
 
 		String[][] dishes_2 = {{"Pasta", "Tomato Sauce", "Onions", "Garlic"},
 				{"Chicken Curry", "Chicken", "Curry Sauce"},
@@ -166,7 +169,7 @@ public class GroupingDishes {
 				{"Quesadilla", "Chicken", "Cheese"}};
 
 //		System.out.println(Utility.printArray(solution(dishes_2)));
-		System.out.println(Arrays.deepToString(solution(dishes_2)));
+		LOGGER.log(INFO, String.valueOf(Arrays.deepToString(solution(dishes_2))));
 
 	}
 

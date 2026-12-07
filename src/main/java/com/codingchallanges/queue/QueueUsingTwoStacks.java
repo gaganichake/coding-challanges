@@ -2,10 +2,14 @@ package com.codingchallanges.queue;
 
 import java.util.Stack;
 
+import static java.lang.System.Logger.Level.DEBUG;
+import static java.lang.System.Logger.Level.INFO;
+
 /*
  * https://www.hackerrank.com/challenges/queue-using-two-stacks/problem
  */
 public class QueueUsingTwoStacks {
+	private static final System.Logger LOGGER = System.getLogger(QueueUsingTwoStacks.class.getName());
 
 	private static class MyQueue {
 
@@ -42,7 +46,7 @@ public class QueueUsingTwoStacks {
 		}
 
 		public void println() {
-			System.out.println(q.toString());
+			LOGGER.log(DEBUG, () -> String.valueOf(q.toString()));
 		}
 	}
 
@@ -50,7 +54,7 @@ public class QueueUsingTwoStacks {
 
 		MyQueue q = new MyQueue();
 
-		System.out.println(q.isEmpty());
+		LOGGER.log(INFO, String.valueOf(q.isEmpty()));
 
 		q.push(1);
 
@@ -60,19 +64,19 @@ public class QueueUsingTwoStacks {
 
 		q.println();
 
-		System.out.println(q.peek());
+		LOGGER.log(INFO, String.valueOf(q.peek()));
 
-		System.out.println(q.remove());
-
-		q.println();
-
-		System.out.println(q.peek());
-
-		System.out.println(q.remove());
+		LOGGER.log(INFO, String.valueOf(q.remove()));
 
 		q.println();
 
-		System.out.println(q.peek());
+		LOGGER.log(INFO, String.valueOf(q.peek()));
+
+		LOGGER.log(INFO, String.valueOf(q.remove()));
+
+		q.println();
+
+		LOGGER.log(INFO, String.valueOf(q.peek()));
 
 	}
 }

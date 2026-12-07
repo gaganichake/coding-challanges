@@ -10,7 +10,10 @@ import java.util.Queue;
 
 import static com.codingchallanges.graph.Graph.EDGE_LENGTH;
 
+import static java.lang.System.Logger.Level.INFO;
+
 public class ShortedDistanceBFSArray {
+    private static final System.Logger LOGGER = System.getLogger(ShortedDistanceBFSArray.class.getName());
 
     /*
      * This implementation is more suitable when you have implemented your Graph using Arrays.
@@ -80,9 +83,9 @@ public class ShortedDistanceBFSArray {
 
         graph.addEdges(edges);
 
-        System.out.println(graph);
+        LOGGER.log(INFO, String.valueOf(graph));
 
-        System.out.println("Distance from Node " + startNode + ": " + Arrays.toString(shortedDistanceBFSArray(graph.getAllNodes(), startNode)));
+        LOGGER.log(INFO, "Distance from Node " + startNode + ": " + Arrays.toString(shortedDistanceBFSArray(graph.getAllNodes(), startNode)));
 
     }
 }

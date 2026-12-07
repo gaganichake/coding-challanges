@@ -1,6 +1,9 @@
 package com.codingchallanges.tree.binarytree;
 
+import static java.lang.System.Logger.Level.DEBUG;
+
 public class HasPathWithGivenSum {
+    private static final System.Logger LOGGER = System.getLogger(HasPathWithGivenSum.class.getName());
 
     /*
      * hasPathWithGivenSum
@@ -12,8 +15,8 @@ public class HasPathWithGivenSum {
      */
     public boolean hasPathWithGivenSum(TreeNode<Integer> node, int s) {
 
-        System.out.println("node = " + (node != null ? node.value : "null"));
-        System.out.println("s = " + s);
+        LOGGER.log(DEBUG, () -> "node = " + (node != null ? node.value : "null"));
+        LOGGER.log(DEBUG, () -> "s = " + s);
 
         return node == null && s == 0
                 || s > 0 && node != null && hasPathWithGivenSum(node.left, s-node.value)
